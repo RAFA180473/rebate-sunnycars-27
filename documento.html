@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebate Sunny Cars 2027: documento de suporte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ICONIQ identity: navy band and navy ink, turquoise accent, white rounded boxes on a pale ground. Filters left, results right. Single light theme by choice. */
+:root{
+  --navy:#05141f; --turq:#00f2d7; --turq-deep:#00a896; --turq-soft:#e3fcf8;
+  --bg:#f2f5f6; --surface:#ffffff; --ink:#05141f; --muted:#616161; --line:#dde3e6;
+  --sunny:#e0a23a; --sunny-soft:#fbf1dd; --good:#0a7d5a; --bad:#b3372f;
+  --display:"Inter Tight","Inter","Segoe UI",Arial,sans-serif; --body:"Inter","Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+.band{background:#fff;color:var(--ink);border-bottom:4px solid var(--turq)}
+.band .in{max-width:1240px;margin:0 auto;padding:18px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.brands{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.brands img{height:46px;width:auto;display:block}
+.brands .sep{width:2px;height:40px;background:var(--turq)}
+h2.sec{font-family:var(--display);font-size:18px;font-weight:700;margin:6px 0 0}
+.panel.sunnyp{border-top:4px solid var(--sunny)}
+.panel.iconiqp{border-top:4px solid var(--turq)}
+.panel h3{font-family:var(--display);font-size:14px;font-weight:600;margin:16px 0 8px}
+.lead{margin:0 0 4px;max-width:75ch}
+tr.cur td{background:var(--sunny-soft);font-weight:600}
+.calcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.calc{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:13px;min-width:0}
+.calc b{display:block;font-family:var(--display);margin-bottom:6px}
+.cl{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums;padding:2px 0}
+.cl.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:6px;font-weight:600}
+.cl span:last-child{white-space:nowrap}
+.band h1{font-family:var(--display);font-size:24px;font-weight:700;margin:0;text-wrap:balance}
+.band p{margin:4px 0 0;color:var(--muted);max-width:70ch;font-size:13px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 40px}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.panel h2{font-family:var(--display);font-size:16px;font-weight:600;margin:0 0 12px;text-wrap:balance}
+.filters{display:flex;flex-direction:column;gap:16px;border-top:4px solid var(--turq)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>label,.field>.lab{font-weight:600;font-size:13px}
+.field .val{font-variant-numeric:tabular-nums;color:var(--turq-deep);font-weight:600}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+input[type=range]{width:100%;accent-color:var(--turq-deep)}
+select,input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 12px;width:100%}
+input[type=number]{font-variant-numeric:tabular-nums;border-radius:12px}
+:focus-visible{outline:2px solid var(--turq-deep);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:100px;overflow:hidden}
+.seg button{flex:1;font:inherit;font-size:13px;padding:8px 6px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--turq);color:var(--navy);font-weight:600}
+.checks{display:flex;flex-direction:column;gap:6px}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer}
+.checks input{margin-top:3px;accent-color:var(--turq-deep)}
+.checks .grp{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rates small{display:block;color:var(--muted);font-size:11px;margin-bottom:2px}
+.hint{color:var(--muted);font-size:12px;margin:0}
+.reset{font:inherit;font-size:13px;font-weight:600;background:var(--navy);border:0;border-radius:100px;padding:9px 14px;color:#fff;cursor:pointer}
+.main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.tile.key{background:var(--navy);border-color:var(--navy);color:#fff}
+.tile .k{font-size:12px;color:var(--muted)}
+.tile.key .k,.tile.key .s{color:#b9c4cb}
+.tile .v{font-family:var(--display);font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile.key .v{color:var(--turq)}
+.tile .s{font-size:12px;color:var(--muted);margin-top:2px}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px}
+@media (max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 86px}.bar .track{grid-column:1 / -1;order:3}}
+.bar .name{min-width:0}
+.bar .tag{display:inline-block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;border-radius:100px;padding:1px 8px;margin-right:6px}
+.tag.su{background:var(--sunny-soft);color:#8a5a08}
+.tag.ic{background:var(--turq-soft);color:#05685d}
+.track{background:var(--bg);border-radius:100px;height:18px;overflow:hidden}
+.fill{height:100%;border-radius:100px;min-width:2px}
+.fill.su{background:var(--sunny)}.fill.ic{background:var(--turq)}
+.bar .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:620px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;color:var(--muted);font-size:12px}
+tr.ours td{background:var(--turq-soft)}
+tr.sub td{font-weight:600}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:18px;height:0;border-top:3px solid;display:inline-block}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.nav{margin-top:8px!important;font-size:13px}.nav a{color:inherit;text-decoration:underline}
+details summary{cursor:pointer;font-family:var(--display);font-weight:600;font-size:16px}
+</style>
+<style>
+.doc{max-width:900px;margin:0 auto;padding:22px 20px 60px}
+.doc h1{font-family:var(--display);font-size:24px;margin:34px 0 6px;padding-top:18px;border-top:4px solid var(--turq)}
+.doc h2{font-family:var(--display);font-size:18px;margin:26px 0 8px}
+.doc p,.doc li{line-height:1.55;max-width:75ch}
+.doc ol{padding-left:22px}
+.doc table{margin:8px 0 12px}
+</style>
+</head>
+<body>
+<div class="band"><div class="in">
+  <div>
+    <h1>Rebate Sunny Cars 2027: documento de suporte</h1>
+    <p>Supporting document, in Portuguese and English. Reunião Sunny Cars e AutoUnion Portugal, 2 de dezembro de 2026. Todos os valores sem IVA.</p>
+    <p class="nav"><a href="index.html">Dashboard (English)</a> · <a href="pt.html">Dashboard (Português)</a> · <b>Documento de suporte</b></p>
+  </div>
+  <div class="brands">
+    <img src="logo-iconiq.png" alt="ICONIQ">
+    <span class="sep" aria-hidden="true"></span>
+    <img src="logo-autounion.png" alt="autoUnion car rental">
+  </div>
+</div></div>
+<div class="doc">
+<h2>A nossa posição</h2>
+<ol>
+<li>Aceitamos a opção 3 da proposta de 17 de novembro: 2% só sobre a faturação acima de 1,5 M€.</li>
+<li>O limiar de 1,5 M€ conta todas as estações: Lisboa, Porto, Faro, Madeira e Açores.</li>
+<li>Apresentamos um ponderador de RPD: o rebate sobe ou desce 5% por cada 1% de variação do RPD médio anual, entre 50% e 125%.</li>
+<li>Os produtos têm de ser iguais em todos os fornecedores. Hoje a ICONIQ só vende a versão sem reembolso e com depósito reduzido, e assume o risco de danos.</li>
+<li>O rebate calcula-se sobre a faturação sem IVA.</li>
+</ol>
+<p>Aplicada a 2026 (2 740 987 € em todas as estações), esta posição dá um rebate de 12 616 €, contra 24 820 € da opção 3 sem ponderador, 54 820 € da opção 4 e 82 230 € da opção 2.</p>
+<h2>Our position</h2>
+<ol>
+<li>We accept option 3 of the 17 November proposal: 2% only on turnover above €1.5m.</li>
+<li>The €1.5m threshold counts all stations: Lisbon, Porto, Faro, Madeira and the Azores.</li>
+<li>We present an RPD weighting: the rebate rises or falls 5% for each 1% change in annual average RPD, between 50% and 125%.</li>
+<li>Products must be the same at every supplier. Today ICONIQ only sells the no-refund, reduced-deposit version and carries the damage risk.</li>
+<li>The rebate is calculated on turnover excluding VAT.</li>
+</ol>
+<p>Applied to 2026 (€2,740,987 across all stations), this position gives a rebate of €12,616, against €24,820 for option 3 without weighting, €54,820 for option 4 and €82,230 for option 2.</p>
+<h1>Versão em português</h1>
+<h2>1. Base de 2026 e evolução do RPD</h2>
+<p>O rebate calcula-se sobre a faturação de todas as estações, sem IVA. Em 2026 foram 2 740 987 €, mais 33,3% do que em 2025.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Estações</th>
+<th>2025 sem IVA</th>
+<th>2026 sem IVA</th>
+<th>Variação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lisboa, Porto, Faro e hotéis</td>
+<td>1 470 568 €</td>
+<td>1 922 640 €</td>
+<td>+30,7%</td>
+</tr>
+<tr>
+<td>Madeira</td>
+<td>452 753 €</td>
+<td>630 329 €</td>
+<td>+39,2%</td>
+</tr>
+<tr>
+<td>Açores</td>
+<td>132 163 €</td>
+<td>188 018 €</td>
+<td>+42,3%</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>2 055 485 €</td>
+<td>2 740 987 €</td>
+<td>+33,3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fonte: Power BI, por data de devolução. Os valores do Power BI incluem IVA; foi retirado a 23% no continente, 22% na Madeira e 16% nos Açores. Dezembro de 2026 está incompleto.</p>
+<p>No continente, a faturação cresceu 30,7% mas os dias de aluguer cresceram 45,0%: o RPD desceu de 26,92 € para 24,27 € (−9,83%). Ao RPD de 2025, os dias de 2026 teriam valido mais 209 692 €.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Continente</th>
+<th>2025</th>
+<th>2026</th>
+<th>Variação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faturação sem IVA</td>
+<td>1 470 568 €</td>
+<td>1 922 640 €</td>
+<td>+30,7%</td>
+</tr>
+<tr>
+<td>Dias de aluguer</td>
+<td>54 635</td>
+<td>79 221</td>
+<td>+45,0%</td>
+</tr>
+<tr>
+<td>RPD (receita por dia)</td>
+<td>26,92 €</td>
+<td>24,27 €</td>
+<td>−9,83%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Faltam os dias de aluguer das ilhas em 2025 para calcular o RPD de todas as estações.</p>
+<h2>2. Proposta Sunny Cars aplicada a 2026</h2>
+<p>Cada opção é calculada sobre 2 740 987 €.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Regra</th>
+<th>Conta com os valores de 2026</th>
+<th>Rebate</th>
+<th>% da faturação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Taxa fixa</td>
+<td>Percentagem fixa, não indicada</td>
+<td>1% × 2 740 987 €</td>
+<td>27 410 € por cada 1%</td>
+<td>a definir</td>
+</tr>
+<tr>
+<td>2. Escalões</td>
+<td>1% a partir de 1 M€, 2% a partir de 1,75 M€, 3% a partir de 2,5 M€, sobre o total</td>
+<td>3% × 2 740 987 €</td>
+<td>82 230 €</td>
+<td>3,00%</td>
+</tr>
+<tr>
+<td>3. Incremental</td>
+<td>2% só sobre o que excede 1,5 M€</td>
+<td>2% × (2 740 987 − 1 500 000) = 2% × 1 240 987 €</td>
+<td>24 820 €</td>
+<td>0,91%</td>
+</tr>
+<tr>
+<td>4. Retroativa</td>
+<td>2% sobre o total, atingidos 1,5 M€</td>
+<td>2% × 2 740 987 €</td>
+<td>54 820 €</td>
+<td>2,00%</td>
+</tr>
+<tr>
+<td>5. Bónus de crescimento</td>
+<td>+1% se o crescimento for de 8% ou mais</td>
+<td>Crescimento de 33,3%: 1% × 2 740 987 €</td>
+<td>27 410 €</td>
+<td>1,00%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se o bónus da opção 5 se somar a outra opção, 2026 teria custado 109 639 € com a opção 2, 82 230 € com a opção 4 e 52 230 € com a opção 3. A Sunny Cars ainda não disse se o bónus é cumulativo.</p>
+<h2>3. Proposta ICONIQ aplicada a 2026: opção 3 com ponderador de RPD</h2>
+<p><strong>Passo 1: opção 3</strong></p>
+<p>2% × (2 740 987 − 1 500 000) = 2% × 1 240 987 € = 24 820 €.</p>
+<p><strong>Passo 2: ponderador de RPD</strong></p>
+<p>Regra: compara-se o RPD médio do ano com o do ano anterior. Por cada 1% de descida, o rebate desce 5%; por cada 1% de subida, sobe 5%. O rebate nunca fica abaixo de 50% nem acima de 125%.</p>
+<p>Em 2026 o RPD desceu 9,83%, pelo que o rebate seria pago a 50,83%: 24 820 € × 50,83% = 12 616 € (0,46% da faturação).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Variação do RPD médio anual</th>
+<th>Rebate pago a</th>
+<th>Rebate com a faturação de 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+5% ou mais</td>
+<td>125%</td>
+<td>31 025 €</td>
+</tr>
+<tr>
+<td>0%</td>
+<td>100%</td>
+<td>24 820 €</td>
+</tr>
+<tr>
+<td>−5%</td>
+<td>75%</td>
+<td>18 615 €</td>
+</tr>
+<tr>
+<td>−9,83% (real de 2026, continente)</td>
+<td>50,83%</td>
+<td>12 616 €</td>
+</tr>
+<tr>
+<td>−10% ou pior</td>
+<td>50%</td>
+<td>12 410 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>A regra do ponderador é um valor de partida para negociar.</p>
+<h2>4. Solução da pirâmide invertida</h2>
+<p>Quanto maior a faturação, menor a taxa: crescer nunca agrava a taxa média do rebate.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Escalão de faturação sem IVA</th>
+<th>Taxa</th>
+<th>Faturação de 2026 no escalão</th>
+<th>Rebate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Até 1 000 000 €</td>
+<td>2,0%</td>
+<td>1 000 000 €</td>
+<td>20 000 €</td>
+</tr>
+<tr>
+<td>De 1 000 000 € a 2 000 000 €</td>
+<td>1,5%</td>
+<td>1 000 000 €</td>
+<td>15 000 €</td>
+</tr>
+<tr>
+<td>Acima de 2 000 000 €</td>
+<td>1,0%</td>
+<td>740 987 €</td>
+<td>7 410 €</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>1,55% efetiva</td>
+<td>2 740 987 €</td>
+<td>42 410 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>Com o ponderador de RPD: 42 410 € × 50,83% = 21 557 € (0,79% da faturação).</p>
+<p>Com estas taxas, a pirâmide custa mais do que a opção 3 (24 820 € sem ponderador, 12 616 € com ponderador). As taxas são valores de partida.</p>
+<h2>5. Comparação dos cenários em 2026</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Rebate de 2026</th>
+<th>% da faturação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sunny Cars, opção 2, com bónus</td>
+<td>109 639 €</td>
+<td>4,00%</td>
+</tr>
+<tr>
+<td>Sunny Cars, opção 2</td>
+<td>82 230 €</td>
+<td>3,00%</td>
+</tr>
+<tr>
+<td>Sunny Cars, opção 4, com bónus</td>
+<td>82 230 €</td>
+<td>3,00%</td>
+</tr>
+<tr>
+<td>Sunny Cars, opção 4</td>
+<td>54 820 €</td>
+<td>2,00%</td>
+</tr>
+<tr>
+<td>Sunny Cars, opção 3, com bónus</td>
+<td>52 230 €</td>
+<td>1,91%</td>
+</tr>
+<tr>
+<td>ICONIQ, pirâmide invertida</td>
+<td>42 410 €</td>
+<td>1,55%</td>
+</tr>
+<tr>
+<td>Sunny Cars, opção 3</td>
+<td>24 820 €</td>
+<td>0,91%</td>
+</tr>
+<tr>
+<td>ICONIQ, pirâmide invertida com ponderador de RPD</td>
+<td>21 557 €</td>
+<td>0,79%</td>
+</tr>
+<tr>
+<td>ICONIQ, opção 3 com ponderador de RPD</td>
+<td>12 616 €</td>
+<td>0,46%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Com todas as estações, a faturação passa o limiar de 2,5 M€ e a opção 2 sobe para 3%. A opção 3 continua a ser a mais barata das propostas da Sunny Cars e a única sem saltos.</p>
+<h2>6. Pontos a esclarecer na reunião</h2>
+<ol>
+<li><strong>Harmonização de produtos.</strong> No site da Sunny Cars (Aeroporto de Lisboa, 15 a 22 de dezembro de 2026) a diferença de preço entre produtos é mínima: 89 € com depósito de 600 €, 91 € com depósito até 300 € e 105 € sem depósito.</li>
+<li><strong>Repartição do rebate entre estações.</strong> Com um limiar conjunto, é preciso definir como se divide o custo entre o continente e as ilhas. Repartido pela faturação, o continente suportaria 70% (17 410 € dos 24 820 €, antes do ponderador).</li>
+<li><strong>Bónus de crescimento.</strong> Se é cumulativo com as outras opções.</li>
+<li><strong>Período.</strong> 1 de novembro de 2026 a 31 de outubro de 2027, ou o ano civil de 2027.</li>
+<li><strong>Cancelamentos.</strong> Confirmar que ficam excluídos.</li>
+</ol>
+<p>Faltam dois dados da ICONIQ: os dias de aluguer das ilhas em 2025 e o custo real dos danos não recuperados nos alugueres Sunny Cars em 2026.</p>
+<h1>English version</h1>
+<h2>1. 2026 baseline and RPD trend</h2>
+<p>The rebate is calculated on turnover from all stations, excluding VAT. In 2026 that was €2,740,987, up 33.3% on 2025.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Stations</th>
+<th>2025 excl. VAT</th>
+<th>2026 excl. VAT</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lisbon, Porto, Faro and hotels</td>
+<td>€1,470,568</td>
+<td>€1,922,640</td>
+<td>+30.7%</td>
+</tr>
+<tr>
+<td>Madeira</td>
+<td>€452,753</td>
+<td>€630,329</td>
+<td>+39.2%</td>
+</tr>
+<tr>
+<td>Azores</td>
+<td>€132,163</td>
+<td>€188,018</td>
+<td>+42.3%</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>€2,055,485</td>
+<td>€2,740,987</td>
+<td>+33.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source: Power BI, by return date. Power BI figures include VAT; it was removed at 23% on the mainland, 22% in Madeira and 16% in the Azores. December 2026 is incomplete.</p>
+<p>On the mainland, turnover grew 30.7% but rental days grew 45.0%: RPD fell from €26.92 to €24.27 (−9.83%). At the 2025 RPD, the 2026 days would have been worth €209,692 more.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Mainland</th>
+<th>2025</th>
+<th>2026</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turnover excl. VAT</td>
+<td>€1,470,568</td>
+<td>€1,922,640</td>
+<td>+30.7%</td>
+</tr>
+<tr>
+<td>Rental days</td>
+<td>54,635</td>
+<td>79,221</td>
+<td>+45.0%</td>
+</tr>
+<tr>
+<td>RPD (revenue per day)</td>
+<td>€26.92</td>
+<td>€24.27</td>
+<td>−9.83%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The islands' rental days for 2025 are missing, so the all-stations RPD cannot yet be calculated.</p>
+<h2>2. Sunny Cars proposal applied to 2026</h2>
+<p>Each option is calculated on €2,740,987.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Rule</th>
+<th>Calculation with 2026 figures</th>
+<th>Rebate</th>
+<th>% of turnover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Fixed rate</td>
+<td>Fixed percentage, not stated</td>
+<td>1% × €2,740,987</td>
+<td>€27,410 per 1%</td>
+<td>to be defined</td>
+</tr>
+<tr>
+<td>2. Tiered</td>
+<td>1% from €1m, 2% from €1.75m, 3% from €2.5m, on total turnover</td>
+<td>3% × €2,740,987</td>
+<td>€82,230</td>
+<td>3.00%</td>
+</tr>
+<tr>
+<td>3. Incremental</td>
+<td>2% only on turnover above €1.5m</td>
+<td>2% × (2,740,987 − 1,500,000) = 2% × €1,240,987</td>
+<td>€24,820</td>
+<td>0.91%</td>
+</tr>
+<tr>
+<td>4. Retroactive</td>
+<td>2% on total turnover once €1.5m is reached</td>
+<td>2% × €2,740,987</td>
+<td>€54,820</td>
+<td>2.00%</td>
+</tr>
+<tr>
+<td>5. Growth bonus</td>
+<td>+1% if growth is 8% or more</td>
+<td>Growth of 33.3%: 1% × €2,740,987</td>
+<td>€27,410</td>
+<td>1.00%</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the option 5 bonus is added to another option, 2026 would have cost €109,639 with option 2, €82,230 with option 4 and €52,230 with option 3. Sunny Cars has not yet said whether the bonus is cumulative.</p>
+<h2>3. ICONIQ proposal applied to 2026: option 3 with RPD weighting</h2>
+<p><strong>Step 1: option 3</strong></p>
+<p>2% × (2,740,987 − 1,500,000) = 2% × €1,240,987 = €24,820.</p>
+<p><strong>Step 2: RPD weighting</strong></p>
+<p>Rule: the year's average RPD is compared with the previous year's. For each 1% fall, the rebate falls 5%; for each 1% rise, it rises 5%. The rebate never goes below 50% or above 125%.</p>
+<p>In 2026 RPD fell 9.83%, so the rebate would be paid at 50.83%: €24,820 × 50.83% = €12,616 (0.46% of turnover).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Change in annual average RPD</th>
+<th>Rebate paid at</th>
+<th>Rebate on 2026 turnover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+5% or more</td>
+<td>125%</td>
+<td>€31,025</td>
+</tr>
+<tr>
+<td>0%</td>
+<td>100%</td>
+<td>€24,820</td>
+</tr>
+<tr>
+<td>−5%</td>
+<td>75%</td>
+<td>€18,615</td>
+</tr>
+<tr>
+<td>−9.83% (actual 2026, mainland)</td>
+<td>50.83%</td>
+<td>€12,616</td>
+</tr>
+<tr>
+<td>−10% or worse</td>
+<td>50%</td>
+<td>€12,410</td>
+</tr>
+</tbody>
+</table></div>
+<p>The weighting rule is a starting value for negotiation.</p>
+<h2>4. The inverted pyramid solution</h2>
+<p>The higher the turnover, the lower the rate: growth never raises the average rebate rate.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Turnover band excl. VAT</th>
+<th>Rate</th>
+<th>2026 turnover in the band</th>
+<th>Rebate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up to €1,000,000</td>
+<td>2.0%</td>
+<td>€1,000,000</td>
+<td>€20,000</td>
+</tr>
+<tr>
+<td>€1,000,000 to €2,000,000</td>
+<td>1.5%</td>
+<td>€1,000,000</td>
+<td>€15,000</td>
+</tr>
+<tr>
+<td>Above €2,000,000</td>
+<td>1.0%</td>
+<td>€740,987</td>
+<td>€7,410</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>1.55% effective</td>
+<td>€2,740,987</td>
+<td>€42,410</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the RPD weighting: €42,410 × 50.83% = €21,557 (0.79% of turnover).</p>
+<p>At these rates the pyramid costs more than option 3 (€24,820 without weighting, €12,616 with it). The rates are starting values.</p>
+<h2>5. Comparison of scenarios in 2026</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>2026 rebate</th>
+<th>% of turnover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sunny Cars, option 2, with bonus</td>
+<td>€109,639</td>
+<td>4.00%</td>
+</tr>
+<tr>
+<td>Sunny Cars, option 2</td>
+<td>€82,230</td>
+<td>3.00%</td>
+</tr>
+<tr>
+<td>Sunny Cars, option 4, with bonus</td>
+<td>€82,230</td>
+<td>3.00%</td>
+</tr>
+<tr>
+<td>Sunny Cars, option 4</td>
+<td>€54,820</td>
+<td>2.00%</td>
+</tr>
+<tr>
+<td>Sunny Cars, option 3, with bonus</td>
+<td>€52,230</td>
+<td>1.91%</td>
+</tr>
+<tr>
+<td>ICONIQ, inverted pyramid</td>
+<td>€42,410</td>
+<td>1.55%</td>
+</tr>
+<tr>
+<td>Sunny Cars, option 3</td>
+<td>€24,820</td>
+<td>0.91%</td>
+</tr>
+<tr>
+<td>ICONIQ, inverted pyramid with RPD weighting</td>
+<td>€21,557</td>
+<td>0.79%</td>
+</tr>
+<tr>
+<td>ICONIQ, option 3 with RPD weighting</td>
+<td>€12,616</td>
+<td>0.46%</td>
+</tr>
+</tbody>
+</table></div>
+<p>With all stations, turnover passes the €2.5m threshold and option 2 rises to 3%. Option 3 remains the cheapest of the Sunny Cars proposals and the only one without cliffs.</p>
+<h2>6. Points to clarify at the meeting</h2>
+<ol>
+<li><strong>Product harmonisation.</strong> On the Sunny Cars site (Lisbon Airport, 15 to 22 December 2026) the price difference between products is minimal: €89 with a €600 deposit, €91 with a deposit up to €300 and €105 with no deposit.</li>
+<li><strong>Splitting the rebate between stations.</strong> With a joint threshold, the cost split between the mainland and the islands needs to be defined. Split by turnover, the mainland would carry 70% (€17,410 of the €24,820, before weighting).</li>
+<li><strong>Growth bonus.</strong> Whether it is cumulative with the other options.</li>
+<li><strong>Period.</strong> 1 November 2026 to 31 October 2027, or calendar year 2027.</li>
+<li><strong>Cancellations.</strong> Confirm that they are excluded.</li>
+</ol>
+<p>Two ICONIQ figures are missing: the islands' rental days for 2025 and the actual cost of unrecovered damage on Sunny Cars rentals in 2026.</p>
+</div>
+</body>
+</html>

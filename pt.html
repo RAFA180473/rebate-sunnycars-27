@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de rebate Sunny Cars 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ICONIQ identity: navy band and navy ink, turquoise accent, white rounded boxes on a pale ground. Filters left, results right. Single light theme by choice. */
+:root{
+  --navy:#05141f; --turq:#00f2d7; --turq-deep:#00a896; --turq-soft:#e3fcf8;
+  --bg:#f2f5f6; --surface:#ffffff; --ink:#05141f; --muted:#616161; --line:#dde3e6;
+  --sunny:#e0a23a; --sunny-soft:#fbf1dd; --good:#0a7d5a; --bad:#b3372f;
+  --display:"Inter Tight","Inter","Segoe UI",Arial,sans-serif; --body:"Inter","Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+.band{background:#fff;color:var(--ink);border-bottom:4px solid var(--turq)}
+.band .in{max-width:1240px;margin:0 auto;padding:18px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.brands{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.brands img{height:46px;width:auto;display:block}
+.brands .sep{width:2px;height:40px;background:var(--turq)}
+h2.sec{font-family:var(--display);font-size:18px;font-weight:700;margin:6px 0 0}
+.panel.sunnyp{border-top:4px solid var(--sunny)}
+.panel.iconiqp{border-top:4px solid var(--turq)}
+.panel h3{font-family:var(--display);font-size:14px;font-weight:600;margin:16px 0 8px}
+.lead{margin:0 0 4px;max-width:75ch}
+tr.cur td{background:var(--sunny-soft);font-weight:600}
+.calcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.calc{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:13px;min-width:0}
+.calc b{display:block;font-family:var(--display);margin-bottom:6px}
+.cl{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums;padding:2px 0}
+.cl.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:6px;font-weight:600}
+.cl span:last-child{white-space:nowrap}
+.band h1{font-family:var(--display);font-size:24px;font-weight:700;margin:0;text-wrap:balance}
+.band p{margin:4px 0 0;color:var(--muted);max-width:70ch;font-size:13px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 40px}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.panel h2{font-family:var(--display);font-size:16px;font-weight:600;margin:0 0 12px;text-wrap:balance}
+.filters{display:flex;flex-direction:column;gap:16px;border-top:4px solid var(--turq)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>label,.field>.lab{font-weight:600;font-size:13px}
+.field .val{font-variant-numeric:tabular-nums;color:var(--turq-deep);font-weight:600}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+input[type=range]{width:100%;accent-color:var(--turq-deep)}
+select,input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 12px;width:100%}
+input[type=number]{font-variant-numeric:tabular-nums;border-radius:12px}
+:focus-visible{outline:2px solid var(--turq-deep);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:100px;overflow:hidden}
+.seg button{flex:1;font:inherit;font-size:13px;padding:8px 6px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--turq);color:var(--navy);font-weight:600}
+.checks{display:flex;flex-direction:column;gap:6px}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer}
+.checks input{margin-top:3px;accent-color:var(--turq-deep)}
+.checks .grp{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rates small{display:block;color:var(--muted);font-size:11px;margin-bottom:2px}
+.hint{color:var(--muted);font-size:12px;margin:0}
+.reset{font:inherit;font-size:13px;font-weight:600;background:var(--navy);border:0;border-radius:100px;padding:9px 14px;color:#fff;cursor:pointer}
+.main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.tile.key{background:var(--navy);border-color:var(--navy);color:#fff}
+.tile .k{font-size:12px;color:var(--muted)}
+.tile.key .k,.tile.key .s{color:#b9c4cb}
+.tile .v{font-family:var(--display);font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile.key .v{color:var(--turq)}
+.tile .s{font-size:12px;color:var(--muted);margin-top:2px}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px}
+@media (max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 86px}.bar .track{grid-column:1 / -1;order:3}}
+.bar .name{min-width:0}
+.bar .tag{display:inline-block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;border-radius:100px;padding:1px 8px;margin-right:6px}
+.tag.su{background:var(--sunny-soft);color:#8a5a08}
+.tag.ic{background:var(--turq-soft);color:#05685d}
+.track{background:var(--bg);border-radius:100px;height:18px;overflow:hidden}
+.fill{height:100%;border-radius:100px;min-width:2px}
+.fill.su{background:var(--sunny)}.fill.ic{background:var(--turq)}
+.bar .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:620px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;color:var(--muted);font-size:12px}
+tr.ours td{background:var(--turq-soft)}
+tr.sub td{font-weight:600}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:18px;height:0;border-top:3px solid;display:inline-block}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.panel.rpdp{border-top:4px solid var(--ink)}
+.fill.neg{background:#d0607f}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rates small{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+.rates input{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.nav{margin-top:8px!important;font-size:13px}.nav a{color:inherit;text-decoration:underline}
+details summary{cursor:pointer;font-family:var(--display);font-weight:600;font-size:16px}
+</style>
+</head>
+<body>
+<div class="band"><div class="in">
+  <div>
+    <h1>Simulador de rebate Sunny Cars 2027</h1>
+    <p>Propostas da Sunny Cars face à proposta ICONIQ. Todos os valores sem IVA. Base: faturação Sunny Cars de 2026 no Power BI da AutoUnion (dados a 1 de dezembro de 2026, dezembro incompleto).</p>
+    <p class="nav"><a href="index.html">English</a> · <b>Português</b> · <a href="documento.html">Documento de suporte</a></p>
+  </div>
+  <div class="brands">
+    <img src="logo-iconiq.png" alt="ICONIQ">
+    <span class="sep" aria-hidden="true"></span>
+    <img src="logo-autounion.png" alt="autoUnion car rental">
+  </div>
+</div></div>
+
+<div class="wrap">
+<div class="grid">
+  <aside class="panel filters" aria-label="Filtros">
+    <h2>Filtros e cenário</h2>
+
+    <div class="field">
+      <span class="lab">Perímetro</span>
+      <div class="seg" id="segPerim">
+        <button type="button" data-v="iconiq" aria-pressed="true">Continente</button>
+        <button type="button" data-v="pt" aria-pressed="false">Todas as estações</button>
+      </div>
+      <p class="hint" id="perimHint"></p>
+    </div>
+
+    <div class="field">
+      <div class="row"><label for="growth">Crescimento da faturação em 2027</label><span class="val" id="growthVal"></span></div>
+      <input type="range" id="growth" min="-10" max="40" step="1" value="0">
+    </div>
+
+    <div class="field">
+      <div class="row"><label for="rpd">Variação do RPD médio anual</label><span class="val" id="rpdVal"></span></div>
+      <input type="range" id="rpd" min="-20" max="10" step="0.1" value="-9.8">
+      <p class="hint" id="rpdHint"></p>
+    </div>
+
+    <div class="field">
+      <label for="pondScope">Ponderador de RPD aplicado a</label>
+      <select id="pondScope">
+        <option value="ours">Só propostas ICONIQ</option>
+        <option value="all">Todos os modelos</option>
+        <option value="none">Nenhum (sem ponderador)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="pondRule">Regra do ponderador</label>
+      <select id="pondRule">
+        <option value="5-50">Suave: 5% por cada 1% de RPD, mínimo 50%</option>
+        <option value="10-0">Forte: 10% por cada 1% de RPD, sem mínimo</option>
+      </select>
+      <p class="hint" id="pondHint"></p>
+    </div>
+
+    <div class="field">
+      <span class="lab">Pirâmide invertida ICONIQ (taxa por escalão, %)</span>
+      <div class="rates">
+        <div><small>Até 1 M€</small><input type="number" id="r1" min="0" max="10" step="0.25" value="2" aria-label="Taxa até 1 milhão, em percentagem"></div>
+        <div><small>1 a 2 M€</small><input type="number" id="r2" min="0" max="10" step="0.25" value="1.5" aria-label="Taxa de 1 a 2 milhões, em percentagem"></div>
+        <div><small>Acima de 2 M€</small><input type="number" id="r3" min="0" max="10" step="0.25" value="1" aria-label="Taxa acima de 2 milhões, em percentagem"></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="lab">Modelos visíveis</span>
+      <div class="checks" id="checks"></div>
+    </div>
+
+    <button type="button" class="reset" id="reset">Repor valores de origem</button>
+  </aside>
+
+  <section class="main">
+    <div class="panel rpdp" id="rpd-evolucao">
+      <h2>1. Evolução do RPD face a 2025</h2>
+      <p class="lead">Em 2026 o continente faturou mais 30,7% através da Sunny Cars, mas com mais 45,0% de dias de aluguer: cada dia rendeu menos 2,65 €.</p>
+      <div class="tiles" style="margin-top:12px">
+        <div class="tile"><div class="k">RPD de 2025</div><div class="v">26,92 €</div><div class="s">1 470 568 € em 54 635 dias</div></div>
+        <div class="tile"><div class="k">RPD de 2026</div><div class="v">24,27 €</div><div class="s">1 922 640 € em 79 221 dias</div></div>
+        <div class="tile key"><div class="k">Variação do RPD</div><div class="v">−9,83%</div><div class="s">menos 2,65 € por dia de aluguer</div></div>
+        <div class="tile"><div class="k">Receita que faltou</div><div class="v">209 692 €</div><div class="s">os dias de 2026 ao RPD de 2025 valeriam 2 132 332 €</div></div>
+      </div>
+      <div class="bars" style="margin-top:14px">
+        <div class="bar"><div class="name">Faturação sem IVA</div><div class="track"><div class="fill su" style="width:68.2%"></div></div><div class="num">+30,7%</div></div>
+        <div class="bar"><div class="name">Dias de aluguer</div><div class="track"><div class="fill su" style="width:100%"></div></div><div class="num">+45,0%</div></div>
+        <div class="bar"><div class="name">RPD (receita por dia)</div><div class="track"><div class="fill neg" style="width:21.8%"></div></div><div class="num">−9,8%</div></div>
+      </div>
+      <p class="note" id="rpdScen"></p>
+      <p class="note">RPD = faturação sem IVA dividida pelos dias de aluguer. Valores do continente (Lisboa, Porto, Faro e hotéis); faltam os dias de aluguer das ilhas em 2025 para calcular o RPD de todas as estações.</p>
+    </div>
+
+    <div class="panel sunnyp" id="sunny-proposal">
+      <h2>2. Proposta da Sunny Cars de 17 de novembro</h2>
+      <p class="lead" id="sunnyLead"></p>
+      <h3>As cinco opções (email de 17 de novembro)</h3>
+      <div class="tablewrap"><table id="novTbl"></table></div>
+      <p class="note">Valores desta secção tal como propostos pela Sunny Cars, sem ponderador de RPD. A tabela de escalões de outubro não entra nesta análise.</p>
+    </div>
+
+    <div class="panel iconiqp" id="iconiq-counter">
+      <h2>3. Proposta ICONIQ: opção 3 com ponderador de RPD</h2>
+      <p class="lead">A ICONIQ aceita a opção 3 da Sunny Cars e acrescenta um ponderador pelo RPD médio anual: o rebate só é pago por inteiro se a receita por dia se mantiver.</p>
+      <h3>Cálculo para o cenário</h3>
+      <div class="calcs" id="i3Calc"></div>
+      <p class="note" id="iconiqNote"></p>
+    </div>
+
+    <div class="panel iconiqp" id="piramide">
+      <h2>4. Solução da pirâmide invertida</h2>
+      <p class="lead">Quanto maior a faturação, menor a taxa: crescer nunca agrava a taxa média do rebate, e o ponderador de RPD protege a margem.</p>
+      <div class="tablewrap"><table id="pyrTbl"></table></div>
+      <div class="calcs" id="pyrCalc" style="margin-top:10px"></div>
+      <p class="note" id="pyrNote"></p>
+    </div>
+
+    <h2 class="sec">5. Comparação</h2>
+    <div class="tiles" id="tiles"></div>
+
+    <div class="panel">
+      <h2>Rebate anual por modelo</h2>
+      <div class="bars" id="bars"></div>
+      <p class="note" id="barsNote"></p>
+    </div>
+
+    <div class="panel">
+      <h2>Detalhe por modelo</h2>
+      <div class="tablewrap"><table id="tbl"></table></div>
+      <p class="note">Custo por euro novo: rebate adicional face a repetir a faturação de 2026, em percentagem da faturação adicional, ao mesmo RPD do cenário.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Rebate à medida que a faturação cresce</h2>
+      <div id="chart"></div>
+      <div class="legend" id="legend"></div>
+      <p class="note">Linha vertical: crescimento escolhido. Os saltos mostram os degraus dos modelos em que a taxa incide sobre o total.</p>
+    </div>
+
+    <details class="panel">
+      <summary>Resultados Sunny Cars 2025 e 2026 por local (sem IVA)</summary>
+      <div class="tablewrap" style="margin-top:10px"><table id="locTbl"></table></div>
+      <p class="note">Receita por data de devolução. IVA retirado às taxas normais: 23% no continente, 22% na Madeira e 16% nos Açores.</p>
+    </details>
+  </section>
+</div>
+</div>
+
+<script>
+
+var BASES = {
+  iconiq: {rev: 1922640, rev25: 1470568, days: 79221, rpd: 24.27, label: 'Continente: Lisboa, Porto e Faro'},
+  pt: {rev: 2740987, rev25: 2055485, days: 106181, rpd: null, label: 'Todas as estações: Lisboa, Porto, Faro, Madeira e Açores'}
+};
+var ORIG = [[750000, .015], [1250000, .025], [1500000, .035], [2000000, .04], [2500000, .05], [Infinity, .06]];
+function origTotal(R){ for (var i = 0; i < ORIG.length; i++) if (R <= ORIG[i][0]) return R * ORIG[i][1]; return 0; }
+function origFatias(R){ var t = 0, lo = 0; for (var i = 0; i < ORIG.length; i++){ var hi = ORIG[i][0]; if (R > lo) t += (Math.min(R, hi) - lo) * ORIG[i][1]; lo = hi; } return t; }
+function esc123(R){ return R * (R >= 2500000 ? .03 : R >= 1750000 ? .02 : R >= 1000000 ? .01 : 0); }
+function incremental(R){ return Math.max(0, R - 1500000) * .02; }
+function piramide(R, r){ return Math.min(R, 1e6) * r[0] + Math.max(0, Math.min(R, 2e6) - 1e6) * r[1] + Math.max(0, R - 2e6) * r[2]; }
+function retro(R){ return R >= 1500000 ? R * .02 : 0; }
+function factor(dRpd, rule){ var p = rule.split('-'), slope = +p[0], lo = +p[1] / 100; return Math.max(lo, Math.min(1.25, 1 + slope * dRpd)); }
+var MODELS = [
+  {id: 'e2', who: 'su', name: 'Opção 2: escalões 1% / 2% / 3%', color: '#e0a23a', fn: function(R){ return esc123(R); }},
+  {id: 'e3', who: 'su', name: 'Opção 3: 2% acima de 1,5 M€', color: '#7d6bb3', fn: function(R){ return incremental(R); }},
+  {id: 'e4', who: 'su', name: 'Opção 4: 2% sobre o total', color: '#d0607f', fn: function(R){ return retro(R); }},
+  {id: 'i3', who: 'ic', name: 'ICONIQ: opção 3 com ponderador de RPD', color: '#00f2d7', fn: function(R){ return incremental(R); }},
+  {id: 'pi', who: 'ic', name: 'ICONIQ: pirâmide invertida com ponderador de RPD', color: '#05141f', fn: function(R, c){ return piramide(R, c.rates); }}
+];
+function compute(m, g, c){
+  var R = c.base * (1 + g);
+  var raw = m.fn(R, c);
+  var useP = c.scope === 'all' || (c.scope === 'ours' && m.who === 'ic');
+  var f = useP ? factor(c.dRpd, c.rule) : 1;
+  var bonus = (c.bonus && m.who === 'su' && (R / c.base25 - 1) >= .08) ? R * .01 : 0;
+  var days = c.days * (1 + g) / (1 + c.dRpd), risk = c.risk * days, reb = (raw + bonus) * f;
+  if (c.deduct) reb = Math.max(0, reb - risk);
+  return {R: R, rebate: reb, f: f, risk: risk, days: days};
+}
+
+function M(id){ for (var i = 0; i < MODELS.length; i++) if (MODELS[i].id === id) return MODELS[i]; }
+
+
+var DEFAULTS = {perim: 'pt', growth: 0, rpd: -9.8, scope: 'ours', rule: '5-50', r1: 2, r2: 1.5, r3: 1,
+  show: {ot: true, of: true, e2: true, e3: true, e4: true, i3: true, pi: true, ab: true}, bonus: false, risk: 0, deduct: 'no'};
+var S = JSON.parse(JSON.stringify(DEFAULTS));
+function $(id){ return document.getElementById(id) || document.createElement('div'); }
+function num(n){ return Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
+function eur(n){ return (n < -0.5 ? '−' : '') + num(n) + '\u00a0€'; }
+function dec(n){ return n.toFixed(2).replace('.', ','); }
+function pct(n, d){ return (n * 100).toFixed(d == null ? 2 : d).replace('.', ',') + '%'; }
+function sgn(n, d){ return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(d || 0).replace('.', ',') + '%'; }
+function ctx(){ var b = BASES[S.perim]; return {base: b.rev, base25: b.rev25, rates: [S.r1 / 100, S.r2 / 100, S.r3 / 100], scope: S.scope, rule: S.rule, dRpd: S.rpd / 100, bonus: S.bonus, days: b.days, risk: S.risk, deduct: S.deduct === 'yes'}; }
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+function buildChecks(){
+  var box = $('checks'); box.textContent = '';
+  [['su', 'Sunny Cars'], ['ic', 'Propostas ICONIQ']].forEach(function(g){
+    box.appendChild(el('div', 'grp', g[1]));
+    MODELS.filter(function(m){ return m.who === g[0]; }).forEach(function(m){
+      var l = el('label'), i = el('input'); i.type = 'checkbox'; i.id = 'ck_' + m.id; i.checked = S.show[m.id];
+      i.addEventListener('change', function(){ S.show[m.id] = i.checked; render(); });
+      l.appendChild(i); l.appendChild(el('span', null, m.name)); box.appendChild(l);
+    });
+    if (g[0] === 'su'){
+      var l = el('label'), i = el('input'); i.type = 'checkbox'; i.id = 'ck_bonus'; i.checked = S.bonus;
+      i.addEventListener('change', function(){ S.bonus = i.checked; render(); });
+      l.appendChild(i); l.appendChild(el('span', null, 'Somar a opção 5: bónus de 1% se o crescimento for de 8% ou mais')); box.appendChild(l);
+    }
+  });
+}
+
+function render(){
+  var b = BASES[S.perim], c = ctx(), g = S.growth / 100;
+  $('perimHint').textContent = b.label + '. Base de 2026: ' + eur(b.rev) + '.';
+  $('growthVal').textContent = sgn(S.growth);
+  $('rpdVal').textContent = sgn(S.rpd, 1);
+  $('rpdHint').textContent = b.rpd ? 'RPD de 2026: ' + dec(b.rpd) + ' €. Neste cenário: ' + dec(b.rpd * (1 + S.rpd / 100)) + ' €. Em 2026 a variação foi de −9,8%.' : 'Em 2026, no continente, a variação foi de −9,8%.';
+  var d0 = compute(M('e4'), g, c);
+  var f = factor(c.dRpd, c.rule);
+  $('pondHint').textContent = S.scope === 'none' ? 'Ponderador desligado.' : 'Com este RPD, o rebate é pago a ' + pct(f, 0) + '.';
+
+  var rows = MODELS.filter(function(m){ return S.show[m.id]; }).map(function(m){
+    var now = compute(m, g, c), flat = compute(m, 0, c);
+    return {m: m, R: now.R, rebate: now.rebate, f: now.f, flat: flat.rebate, risk: now.risk};
+  });
+  var R = c.base * (1 + g);
+  var ref = compute(M('e3'), g, c), ours = compute(M('i3'), g, c);
+
+  var t = $('tiles'); t.textContent = '';
+  function tile(k, v, s, key){ var d = el('div', 'tile' + (key ? ' key' : '')); d.appendChild(el('div', 'k', k)); d.appendChild(el('div', 'v', v)); d.appendChild(el('div', 's', s)); t.appendChild(d); }
+  tile('Faturação simulada', eur(R), sgn(S.growth) + ' face a 2026');
+  tile('Referência Sunny Cars', eur(ref.rebate), 'Opção 3 como proposta: 2% acima de 1,5 M€' + (S.bonus ? ', com bónus' : ''));
+  tile('ICONIQ: opção 3 + ponderador', eur(ours.rebate), 'Taxa efetiva ' + pct(ours.rebate / R) + (ours.f !== 1 ? ', ponderador a ' + pct(ours.f, 0) : ''), true);
+  var pir = compute(M('pi'), g, c);
+  tile('ICONIQ: pirâmide invertida + ponderador', eur(pir.rebate), 'Taxa efetiva ' + pct(pir.rebate / R) + (pir.f !== 1 ? ', ponderador a ' + pct(pir.f, 0) : ''), true);
+  var sav = ref.rebate - ours.rebate;
+  tile(sav >= 0 ? 'Poupança com a opção 3 ponderada' : 'Custo adicional', eur(Math.abs(sav)), ref.rebate > 0 ? pct(Math.abs(sav) / ref.rebate, 0) + ' face à referência' : 'face à referência');
+
+  var bars = $('bars'); bars.textContent = '';
+  var max = Math.max.apply(null, rows.map(function(r){ return r.rebate; }).concat([1]));
+  rows.forEach(function(r){
+    var d = el('div', 'bar'), n = el('div', 'name');
+    n.appendChild(el('span', 'tag ' + r.m.who, r.m.who === 'su' ? 'Sunny' : 'ICONIQ')); n.appendChild(document.createTextNode(r.m.name));
+    var tr = el('div', 'track'), fi = el('div', 'fill ' + r.m.who); fi.style.width = (r.rebate / max * 100) + '%'; tr.appendChild(fi);
+    d.appendChild(n); d.appendChild(tr); d.appendChild(el('div', 'num', eur(r.rebate))); bars.appendChild(d);
+  });
+  if (!rows.length) bars.appendChild(el('p', 'hint', 'Escolha pelo menos um modelo nos filtros.'));
+  $('barsNote').textContent = 'Faturação de ' + eur(R) + ', RPD ' + sgn(S.rpd, 1) + '. Ponderador: ' + (S.scope === 'none' ? 'desligado' : S.scope === 'all' ? 'em todos os modelos' : 'só nas propostas ICONIQ') + '.';
+
+  var tb = $('tbl'); tb.textContent = '';
+  var hr = el('tr'); ['Modelo', 'Rebate', 'Taxa efetiva', 'Por dia de aluguer', 'Custo por euro novo', 'Face à referência'].forEach(function(h){ hr.appendChild(el('th', null, h)); }); tb.appendChild(hr);
+  rows.forEach(function(r){
+    var tr = el('tr', r.m.who === 'ic' ? 'ours' : null);
+    tr.appendChild(el('td', null, r.m.name));
+    tr.appendChild(el('td', null, eur(r.rebate)));
+    tr.appendChild(el('td', null, pct(r.rebate / r.R)));
+    var rpdNow = b.rpd ? b.rpd * (1 + S.rpd / 100) : null;
+    tr.appendChild(el('td', null, rpdNow ? dec(rpdNow * r.rebate / r.R) + ' €' : 'n/d'));
+    var inc = r.R - c.base;
+    tr.appendChild(el('td', null, Math.abs(inc) < 1 ? 'n/d' : pct((r.rebate - r.flat) / inc, 1)));
+    var diff = r.rebate - ref.rebate, td = el('td', diff < -0.5 ? 'pos' : diff > 0.5 ? 'neg' : null, (diff > 0.5 ? '+' : '') + eur(diff)); tr.appendChild(td);
+    tb.appendChild(tr);
+  });
+
+  drawChart(rows.map(function(r){ return r.m; }), c);
+  renderSunny(R, c);
+  renderIconiq(R, c, g);
+}
+
+function cl(box, left, right, tot){ var d = el('div', 'cl' + (tot ? ' tot' : '')); d.appendChild(el('span', null, left)); d.appendChild(el('span', null, right)); box.appendChild(d); }
+function head(tb, cols){ tb.textContent = ''; var hr = el('tr'); cols.forEach(function(h){ hr.appendChild(el('th', null, h)); }); tb.appendChild(hr); }
+function row(tb, cells, cls){ var tr = el('tr', cls || null); cells.forEach(function(x){ tr.appendChild(el('td', null, x)); }); tb.appendChild(tr); }
+
+function renderSunny(R, c){
+  $('sunnyLead').textContent = 'Faturação do cenário: ' + eur(R) + ' sem IVA (' + sgn(S.growth) + ' face a 2026).';
+  var nt = $('novTbl'); head(nt, ['Opção', 'Regra', 'Conta para o cenário', 'Rebate']);
+  row(nt, ['1. Taxa fixa', 'Percentagem fixa da faturação anual (taxa não indicada)', '1% × ' + eur(R) + ' por ponto', eur(R * 0.01) + ' por cada 1%']);
+  var t2 = R >= 2500000 ? .03 : R >= 1750000 ? .02 : R >= 1000000 ? .01 : 0;
+  row(nt, ['2. Escalões', '1% a partir de 1 M€, 2% a partir de 1,75 M€, 3% a partir de 2,5 M€, sobre o total', pct(t2, 0) + ' × ' + eur(R), eur(esc123(R))]);
+  row(nt, ['3. Incremental', '2% só sobre a faturação acima de 1,5 M€', '2% × ' + eur(Math.max(0, R - 1500000)), eur(incremental(R))]);
+  row(nt, ['4. Retroativa', '2% sobre o total, atingidos 1,5 M€', R >= 1500000 ? '2% × ' + eur(R) : 'Abaixo de 1,5 M€: sem rebate', eur(retro(R))]);
+  var gy = R / c.base25 - 1;
+  row(nt, ['5. Bónus de crescimento', 'Mais 1% se a faturação crescer pelo menos 8% face ao ano anterior (aqui face a 2025)', 'Crescimento ' + sgn(gy * 100, 1) + (gy >= .08 ? ': 1% × ' + eur(R) : ': abaixo de 8%'), (gy >= .08 ? eur(R * .01) : eur(0)) + ' a somar']);
+}
+
+function renderIconiq(R, c, g){
+  var f = S.scope === 'none' ? 1 : factor(c.dRpd, c.rule), raw = incremental(R), res = compute(M('i3'), g, c);
+  var box = $('i3Calc'), d = el('div', 'calc'); box.textContent = '';
+  d.appendChild(el('b', null, 'Opção 3: 2% × ' + eur(Math.max(0, R - 1500000)) + ' acima de 1,5 M€'));
+  cl(d, 'Rebate antes do ponderador', eur(raw));
+  cl(d, S.scope === 'none' ? 'Ponderador de RPD desligado' : 'Ponderador, RPD ' + sgn(S.rpd, 1) + ': pago a ' + pct(f, 0), eur(raw * f));
+  cl(d, 'Rebate a pagar', eur(res.rebate), true); box.appendChild(d);
+  renderPir(R, c, g, f);
+  renderRpd(c);
+  $('iconiqNote').textContent = 'O ponderador compara a receita média por dia de aluguer do ano com a do ano anterior: ' + (c.rule === '5-50' ? 'cada 1% de variação do RPD mexe 5% no rebate, entre 50% e 125%.' : 'cada 1% de variação do RPD mexe 10% no rebate, entre 0% e 125%.') + ' A regra é um valor de partida para discussão.';
+}
+
+function renderPir(R, c, g, f){
+  var tb = $('pyrTbl'); head(tb, ['Escalão de faturação anual sem IVA', 'Taxa', 'Faturação neste escalão', 'Rebate']);
+  var bands = [[1000000, c.rates[0], 'Até 1 000 000 €'], [2000000, c.rates[1], 'De 1 000 000 € a 2 000 000 €'], [Infinity, c.rates[2], 'Acima de 2 000 000 €']], lo = 0, tot = 0;
+  bands.forEach(function(b){ var amt = Math.max(0, Math.min(R, b[0]) - lo); tot += amt * b[1]; row(tb, [b[2], pct(b[1], 2), eur(amt), eur(amt * b[1])]); lo = b[0]; });
+  row(tb, ['Total', pct(R ? tot / R : 0, 2) + ' efetiva', eur(R), eur(tot)], 'sub');
+  var res = compute(M('pi'), g, c), box = $('pyrCalc'), d = el('div', 'calc'); box.textContent = '';
+  d.appendChild(el('b', null, 'Da pirâmide ao valor a pagar'));
+  cl(d, 'Rebate antes do ponderador', eur(tot));
+  cl(d, S.scope === 'none' ? 'Ponderador de RPD desligado' : 'Ponderador, RPD ' + sgn(S.rpd, 1) + ': pago a ' + pct(f, 0), eur(tot * f));
+  cl(d, 'Rebate a pagar', eur(res.rebate), true); box.appendChild(d);
+  var o3 = compute(M('i3'), g, c).rebate, diff = res.rebate - o3;
+  $('pyrNote').textContent = 'Neste cenário a pirâmide ' + (diff > 0.5 ? 'custa mais ' + eur(diff) + ' do que' : diff < -0.5 ? 'custa menos ' + eur(-diff) + ' do que' : 'custa o mesmo que') + ' a opção 3 com ponderador (' + eur(o3) + '). As taxas podem ser alteradas nos filtros.';
+}
+function renderRpd(c){
+  $('rpdScen').textContent = 'Com a variação de RPD escolhida nos filtros (' + sgn(S.rpd, 1) + '), as propostas ICONIQ pagam ' + pct(S.scope === 'none' ? 1 : factor(c.dRpd, c.rule), 0) + ' do rebate. Em 2026 a variação real foi de −9,83%.';
+}
+
+function drawChart(models, c){
+  var W = 720, H = 300, L = 62, Rr = 14, T = 12, B = 34, x0 = -10, x1 = 40;
+  var pts = {}, ymax = 1;
+  models.forEach(function(m){ pts[m.id] = []; for (var g = x0; g <= x1; g += 0.25){ var v = compute(m, g / 100, c).rebate; pts[m.id].push([g, v]); if (v > ymax) ymax = v; } });
+  var step = ymax > 160000 ? 50000 : ymax > 80000 ? 25000 : ymax > 40000 ? 20000 : ymax > 16000 ? 10000 : 5000;
+  ymax = Math.ceil(ymax / step) * step;
+  function X(g){ return L + (g - x0) / (x1 - x0) * (W - L - Rr); }
+  function Y(v){ return T + (1 - v / ymax) * (H - T - B); }
+  var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Rebate anual de cada modelo à medida que a faturação cresce');
+  function add(tag, a, txt){ var e = document.createElementNS(ns, tag); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+  for (var v = 0; v <= ymax + 1; v += step){
+    add('line', {x1: L, x2: W - Rr, y1: Y(v), y2: Y(v), stroke: 'var(--line)', 'stroke-width': 1});
+    add('text', {x: L - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted)'}, (v / 1000).toFixed(0) + ' k€');
+  }
+  for (var g = x0; g <= x1; g += 10) add('text', {x: X(g), y: H - 12, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--muted)'}, (g > 0 ? '+' : g < 0 ? '−' : '') + Math.abs(g) + '%');
+  add('line', {x1: X(S.growth), x2: X(S.growth), y1: T, y2: H - B, stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-dasharray': '4 4'});
+  models.forEach(function(m){
+    var d = pts[m.id].map(function(p, i){ return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join(' ');
+    add('path', {d: d, fill: 'none', stroke: m.color, 'stroke-width': m.who === 'ic' ? 3 : 1.8, 'stroke-linejoin': 'round', 'stroke-dasharray': m.who === 'ic' ? '' : '6 3'});
+    add('circle', {cx: X(S.growth), cy: Y(compute(m, S.growth / 100, c).rebate), r: m.who === 'ic' ? 4.5 : 3.5, fill: m.color});
+  });
+  var box = $('chart'); box.textContent = ''; box.appendChild(svg);
+  var lg = $('legend'); lg.textContent = '';
+  models.forEach(function(m){ var s = el('span'), i = el('i'); i.style.borderTopColor = m.color; i.style.borderTopStyle = m.who === 'ic' ? 'solid' : 'dashed'; s.appendChild(i); s.appendChild(document.createTextNode(m.name)); lg.appendChild(s); });
+}
+
+function buildLoc(){
+  var data = [
+    ['Lisboa', 678793, 680533], ['Porto', 436759, 636322], ['Faro', 277545, 504440], ['Hotéis (Lisboa, Porto, Faro)', 77471, 101345],
+    ['Continente', 1470568, 1922640, 1], ['Madeira', 452753, 630329], ['Açores', 132163, 188018], ['Todas as estações', 2055485, 2740987, 1]
+  ];
+  var tb = $('locTbl'), hr = el('tr'); ['Local', '2025', '2026', 'Variação'].forEach(function(h){ hr.appendChild(el('th', null, h)); }); tb.appendChild(hr);
+  data.forEach(function(r){ var tr = el('tr', r[3] ? 'sub' : null); tr.appendChild(el('td', null, r[0])); tr.appendChild(el('td', null, eur(r[1]))); tr.appendChild(el('td', null, eur(r[2]))); tr.appendChild(el('td', null, sgn((r[2] / r[1] - 1) * 100, 1))); tb.appendChild(tr); });
+}
+
+function syncInputs(){
+  $('growth').value = S.growth; $('rpd').value = S.rpd; $('pondScope').value = S.scope; $('pondRule').value = S.rule;
+  $('r1').value = S.r1; $('r2').value = S.r2; $('r3').value = S.r3; $('risk').value = S.risk; $('deduct').value = S.deduct;
+  Array.prototype.forEach.call($('segPerim').children, function(bn){ bn.setAttribute('aria-pressed', bn.dataset.v === S.perim ? 'true' : 'false'); });
+  buildChecks();
+}
+$('growth').addEventListener('input', function(e){ S.growth = +e.target.value; render(); });
+$('rpd').addEventListener('input', function(e){ S.rpd = +e.target.value; render(); });
+$('pondScope').addEventListener('change', function(e){ S.scope = e.target.value; render(); });
+$('pondRule').addEventListener('change', function(e){ S.rule = e.target.value; render(); });
+$('risk').addEventListener('input', function(e){ S.risk = +e.target.value; render(); });
+$('deduct').addEventListener('change', function(e){ S.deduct = e.target.value; render(); });
+['r1', 'r2', 'r3'].forEach(function(id){ $(id).addEventListener('input', function(e){ var v = parseFloat(e.target.value); S[id] = isFinite(v) && v >= 0 ? v : 0; render(); }); });
+Array.prototype.forEach.call($('segPerim').children, function(bn){ bn.addEventListener('click', function(){ S.perim = bn.dataset.v; syncInputs(); render(); }); });
+$('reset').addEventListener('click', function(){ S = JSON.parse(JSON.stringify(DEFAULTS)); syncInputs(); render(); });
+buildLoc(); syncInputs(); render();
+</script>
+</body>
+</html>
