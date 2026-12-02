@@ -206,7 +206,7 @@ details summary{cursor:pointer;font-family:var(--display);font-weight:600;font-s
       <div class="card"><div class="hint" data-t="k3"></div><div class="big" id="q3"></div><div class="hint" data-t="k3s"></div></div>
     </div>
     <h3 data-t="h5a"></h3>
-    <div class="tablewrap"><table id="rev"></table></div>
+    <div class="tablewrap"><table id="revSt"></table></div>
     <h3 data-t="h5b"></h3>
     <div class="tablewrap"><table id="rev2"></table></div>
     <h3 data-t="h5c"></h3>
@@ -299,7 +299,7 @@ function render(){
   var xs = [5, 0, -2.5, -5, -7.5, -10, -15], cur = Math.round(d * 1000) / 10; if (xs.indexOf(cur) < 0){ xs.push(cur); xs.sort(function(a, b){ return b - a; }); }
   xs.forEach(function(x){ var ff = factor(x / 100); row(lad, [x === 0 ? t.level : sgn(x, 1), pct(ff, 0), eur(raw * ff)], x === cur ? 'ours' : null); });
   function tbl(id, rows){ var tb = $(id); head(tb, rows[0]); rows.slice(1).forEach(function(r){ row(tb, r); }); }
-  tbl('cond', t.cond); tbl('price', t.price); tbl('rev', t.rev); tbl('rev2', t.rev2); tbl('nps', t.nps);
+  tbl('cond', t.cond); tbl('price', t.price); tbl('revSt', t.rev); tbl('rev2', t.rev2); tbl('nps', t.nps);
   var ol = $('asks'); ol.textContent = ''; t.asks.forEach(function(a){ ol.appendChild(el('li', null, a)); });
   $('q2').textContent = t.q2; $('q1').textContent = t.q1; $('q3').textContent = t.q3;
   var g = $('grow'); head(g, t.grow);
