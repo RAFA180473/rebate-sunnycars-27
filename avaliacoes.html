@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avaliações dos clientes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ICONIQ identity: navy band and navy ink, turquoise accent, white rounded boxes on a pale ground. Filters left, results right. Single light theme by choice. */
+:root{
+  --navy:#05141f; --turq:#00f2d7; --turq-deep:#00a896; --turq-soft:#e3fcf8;
+  --bg:#f2f5f6; --surface:#ffffff; --ink:#05141f; --muted:#616161; --line:#dde3e6;
+  --sunny:#e0a23a; --sunny-soft:#fbf1dd; --good:#0a7d5a; --bad:#b3372f;
+  --display:"Inter Tight","Inter","Segoe UI",Arial,sans-serif; --body:"Inter","Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+.band{background:#fff;color:var(--ink);border-bottom:4px solid var(--turq)}
+.band .in{max-width:1240px;margin:0 auto;padding:18px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.brands{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.brands img{height:46px;width:auto;display:block}
+.brands .sep{width:2px;height:40px;background:var(--turq)}
+h2.sec{font-family:var(--display);font-size:18px;font-weight:700;margin:6px 0 0}
+.panel.sunnyp{border-top:4px solid var(--sunny)}
+.panel.iconiqp{border-top:4px solid var(--turq)}
+.panel h3{font-family:var(--display);font-size:14px;font-weight:600;margin:16px 0 8px}
+.lead{margin:0 0 4px;max-width:75ch}
+tr.cur td{background:var(--sunny-soft);font-weight:600}
+.calcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.calc{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:13px;min-width:0}
+.calc b{display:block;font-family:var(--display);margin-bottom:6px}
+.cl{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums;padding:2px 0}
+.cl.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:6px;font-weight:600}
+.cl span:last-child{white-space:nowrap}
+.band h1{font-family:var(--display);font-size:24px;font-weight:700;margin:0;text-wrap:balance}
+.band p{margin:4px 0 0;color:var(--muted);max-width:70ch;font-size:13px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 40px}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.panel h2{font-family:var(--display);font-size:16px;font-weight:600;margin:0 0 12px;text-wrap:balance}
+.filters{display:flex;flex-direction:column;gap:16px;border-top:4px solid var(--turq)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>label,.field>.lab{font-weight:600;font-size:13px}
+.field .val{font-variant-numeric:tabular-nums;color:var(--turq-deep);font-weight:600}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+input[type=range]{width:100%;accent-color:var(--turq-deep)}
+select,input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 12px;width:100%}
+input[type=number]{font-variant-numeric:tabular-nums;border-radius:12px}
+:focus-visible{outline:2px solid var(--turq-deep);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:100px;overflow:hidden}
+.seg button{flex:1;font:inherit;font-size:13px;padding:8px 6px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--turq);color:var(--navy);font-weight:600}
+.checks{display:flex;flex-direction:column;gap:6px}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer}
+.checks input{margin-top:3px;accent-color:var(--turq-deep)}
+.checks .grp{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rates small{display:block;color:var(--muted);font-size:11px;margin-bottom:2px}
+.hint{color:var(--muted);font-size:12px;margin:0}
+.reset{font:inherit;font-size:13px;font-weight:600;background:var(--navy);border:0;border-radius:100px;padding:9px 14px;color:#fff;cursor:pointer}
+.main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.tile.key{background:var(--navy);border-color:var(--navy);color:#fff}
+.tile .k{font-size:12px;color:var(--muted)}
+.tile.key .k,.tile.key .s{color:#b9c4cb}
+.tile .v{font-family:var(--display);font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile.key .v{color:var(--turq)}
+.tile .s{font-size:12px;color:var(--muted);margin-top:2px}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px}
+@media (max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 86px}.bar .track{grid-column:1 / -1;order:3}}
+.bar .name{min-width:0}
+.bar .tag{display:inline-block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;border-radius:100px;padding:1px 8px;margin-right:6px}
+.tag.su{background:var(--sunny-soft);color:#8a5a08}
+.tag.ic{background:var(--turq-soft);color:#05685d}
+.track{background:var(--bg);border-radius:100px;height:18px;overflow:hidden}
+.fill{height:100%;border-radius:100px;min-width:2px}
+.fill.su{background:var(--sunny)}.fill.ic{background:var(--turq)}
+.bar .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:620px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;color:var(--muted);font-size:12px}
+tr.ours td{background:var(--turq-soft)}
+tr.sub td{font-weight:600}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:18px;height:0;border-top:3px solid;display:inline-block}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.panel.rpdp{border-top:4px solid var(--ink)}
+.fill.neg{background:#d0607f}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rates small{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+.rates input{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.nav{margin-top:8px!important;font-size:13px}.nav a{color:inherit;text-decoration:underline}
+#allTbl td,#allTbl th{white-space:nowrap}
+#allTbl td:nth-child(2),#allTbl th:nth-child(2){white-space:normal;text-align:left;min-width:200px}
+details summary{cursor:pointer;font-family:var(--display);font-weight:600;font-size:16px}
+</style>
+<style>
+.one{max-width:980px;margin:0 auto;padding:20px}
+.one .panel{margin-bottom:16px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.inputs label{display:block;font-weight:600;margin-bottom:6px}
+.inputs input[type=number]{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:17px;font-variant-numeric:tabular-nums}
+.inputs input[type=range]{width:100%}
+.money{display:flex;align-items:center;gap:8px}.money span{font-family:var(--display);font-size:20px;font-weight:700}
+.echo{margin:6px 0 0;font-family:var(--display);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.one > .panel:not(.qual){display:none}
+.panel.prio{border-top:4px solid var(--navy)}
+.prio ol{margin:6px 0 0;padding-left:22px}.prio li{margin:4px 0;max-width:80ch}
+.big{font-family:var(--display);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--bg);border-radius:16px;padding:14px 16px}
+.card.sug{background:var(--navy);color:#fff}.card.sug .big{color:var(--turq)}.card.sug .hint{color:#b9c4cb}
+.lang{background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="band"><div class="in">
+  <div>
+    <h1 data-t="title"></h1>
+    <p data-t="sub"></p>
+    <p class="nav"><a href="pt.html" data-t="navDash"></a> · <a href="opcao3.html" data-t="navO3"></a> · <a href="avaliacoes.html" data-t="navAv"></a> · <a href="documento.html" data-t="navDoc"></a> · <button class="lang" id="lang" type="button"></button></p>
+  </div>
+  <div class="brands">
+    <img src="logo-iconiq.png" alt="ICONIQ">
+    <span class="sep" aria-hidden="true"></span>
+    <img src="logo-autounion.png" alt="autoUnion car rental">
+  </div>
+</div></div>
+
+<div class="one">
+  <div class="panel">
+    <h2 data-t="hSim"></h2>
+    <div class="inputs">
+      <div>
+        <label for="rev" data-t="lRev"></label>
+        <div class="money"><input type="number" id="rev" min="0" step="10000" value="2740987"><span>€</span></div>
+        <p class="echo" id="revEcho"></p>
+        <input type="range" id="revR" min="1000000" max="5000000" step="10000" value="2740987" aria-hidden="true" tabindex="-1" style="margin-top:8px">
+        <p class="hint" id="revHint"></p>
+      </div>
+      <div>
+        <div class="row"><label for="rpd" data-t="lRpd"></label><span class="val" id="rpdVal"></span></div>
+        <input type="range" id="rpd" min="-20" max="10" step="0.1" value="-9.8">
+        <p class="hint" id="rpdHint"></p>
+      </div>
+    </div>
+    <button class="btn" id="reset" type="button" data-t="reset"></button>
+  </div>
+
+  <div class="panel sunnyp">
+    <h2 data-t="h1"></h2>
+    <p class="lead" data-t="lead1"></p>
+    <div class="calcs" id="calc3"></div>
+  </div>
+
+  <div class="panel iconiqp">
+    <h2 data-t="h2"></h2>
+    <p class="lead" data-t="lead2"></p>
+    <div class="pair">
+      <div class="card"><div class="hint" data-t="cA"></div><div class="big" id="vA"></div><div class="hint" id="sA"></div></div>
+      <div class="card sug"><div class="hint" data-t="cB"></div><div class="big" id="vB"></div><div class="hint" id="sB"></div></div>
+    </div>
+    <h3 data-t="hLad"></h3>
+    <div class="tablewrap"><table id="lad"></table></div>
+    <p class="note" data-t="nLad"></p>
+  </div>
+
+  <div class="panel">
+    <h2 data-t="h3"></h2>
+    <div class="tablewrap"><table id="grow"></table></div>
+    <p class="note" data-t="nGrow"></p>
+  </div>
+
+  <div class="panel prio">
+    <h2 data-t="h4"></h2>
+    <p class="lead" data-t="lead4"></p>
+    <h3 data-t="h4a"></h3>
+    <div class="tablewrap"><table id="cond"></table></div>
+    <h3 data-t="h4b"></h3>
+    <div class="tablewrap"><table id="price"></table></div>
+    <p class="note" data-t="n4"></p>
+    <h3 data-t="h4c"></h3>
+    <ol id="asks"></ol>
+  </div>
+
+  <div class="panel iconiqp qual">
+    <h2 data-t="h5"></h2>
+    <p class="lead" data-t="lead5"></p>
+    <div class="pair">
+      <div class="card"><div class="hint" data-t="k1"></div><div class="big" id="q1"></div><div class="hint" data-t="k1s"></div></div>
+      <div class="card sug"><div class="hint" data-t="k2"></div><div class="big" id="q2"></div><div class="hint" data-t="k2s"></div></div>
+      <div class="card"><div class="hint" data-t="k3"></div><div class="big" id="q3"></div><div class="hint" data-t="k3s"></div></div>
+    </div>
+    <h3 data-t="h5a"></h3>
+    <div class="tablewrap"><table id="rev"></table></div>
+    <h3 data-t="h5b"></h3>
+    <div class="tablewrap"><table id="rev2"></table></div>
+    <h3 data-t="h5c"></h3>
+    <div class="tablewrap"><table id="nps"></table></div>
+    <p class="note" data-t="n5"></p>
+  </div>
+</div>
+
+<script>
+var T = {
+ pt: {title:'Opção 3 com ponderador de RPD', sub:'Simulador da opção 3 da proposta Sunny Cars de 17 de novembro, com o ponderador de RPD sugerido pela ICONIQ. Todas as estações, valores sem IVA.',
+  navDash:'Dashboard completo', navO3:'Opção 3 e simulador', navAv:'Avaliações dos clientes', navDoc:'Documento de suporte', lang:'English', hSim:'Simulador', lRev:'Faturação anual sem IVA', lRpd:'RPD face ao ano anterior', reset:'Repor 2026',
+  h1:'1. Opção 3 da Sunny Cars', lead1:'Rebate de 2% só sobre a faturação anual acima de 1,5 M€. Até 1,5 M€ não há rebate.',
+  h2:'2. A nossa sugestão: ponderar pelo RPD', lead2:'O rebate da opção 3 é pago por inteiro se a receita por dia de aluguer (RPD) se mantiver igual à do ano anterior. Se o RPD descer, o rebate desce; se subir, sobe.',
+  cA:'Opção 3 como proposta', cB:'Opção 3 com ponderador de RPD', hLad:'Escala do ponderador',
+  nLad:'RPD igual: rebate por inteiro. RPD −5%: o rebate reduz 25%. RPD −10% ou pior: reduz 50%. Entre estes pontos a redução é proporcional. Se o RPD subir, o rebate sobe na mesma proporção, até mais 25%. A linha destacada é o valor escolhido no simulador.',
+  h3:'3. E se a faturação crescer?', nGrow:'A coluna ponderada usa a variação de RPD escolhida no simulador. Na opção 3, cada euro acima de 1,5 M€ custa sempre 2 cêntimos, sem degraus.',
+  s1:'Faturação anual', s2:'Menos o limiar sem rebate', s3:'Faturação que paga rebate', s4:'Rebate a 2%',
+  ofTurn:' da faturação', paidAt:'Pago a ', saving:'; menos ', revHint:'Em 2026: 2 740 987 € (2 055 485 € em 2025).', rpdHint:'Em 2026 o RPD do continente desceu 9,83% (de 26,92 € para 24,27 €).',
+
+  h4:'4. Questões prioritárias para nós', lead4:'A primeira é a igualdade de condições: todos os fornecedores devem vender os mesmos produtos, com as mesmas regras de depósito e de danos. Hoje isso não acontece.',
+  h4a:'Exemplo 1: dois modelos de produto na mesma montra', h4b:'Exemplo 2: preços quase iguais para produtos diferentes', h4c:'O que pedimos',
+  cond:[['','Fornecedor com modelo de reembolso','ICONIQ / AutoUnion, sem reembolso'],['Depósito no balcão','Alto (600 € nas ofertas mais baratas)','Reduzido'],['Danos na viatura','Cobra a franquia ao cliente','Não cobra ao cliente'],['Quem paga no fim','A Sunny Cars, por reembolso ao cliente','A ICONIQ'],['Custo para a Sunny Cars','Reembolsos e gestão de sinistros','Nenhum']],
+  price:[['Preço mais baixo no site, Aeroporto de Lisboa, 7 dias','Preço','Por dia'],['Depósito de 600 € no cartão de crédito','89 €','12,71 €'],['Depósito até 300 €','91 €','13,00 €'],['Sem depósito','105 €','15,00 €']],
+  n4:'Pesquisa em booking.sunnycars.de a 1 de dezembro de 2026, levantamento de 15 a 22 de dezembro de 2026, 169 ofertas. Uma única pesquisa, em época baixa. Entre o produto com depósito de 600 € e o de depósito reduzido há 2 € de diferença numa semana.',
+  asks:['Os mesmos produtos e as mesmas regras de depósito e de danos para todos os fornecedores.','Enquanto houver dois modelos, o preço e a posição na montra devem refletir quem assume o risco de danos.','O rebate deve ter em conta que a ICONIQ assume um risco que, nos outros fornecedores, é custo da Sunny Cars.'],
+  h5:'5. Qualidade: o nosso papel como fornecedor de referência', lead5:'As avaliações dos clientes mostram um serviço acima da meta de 4,5 em 5. É este nível de serviço que justifica condições iguais e um rebate ligado ao valor, e não só ao volume.',
+  k1:'Sunny Cars, julho a setembro de 2026', k1s:'nota global em 5, 151 avaliações em Lisboa, Porto e Faro', k2:'Customer Verdict, NPS de 2026', k2s:'1 558 respostas até novembro; em 2025 foi +70,9', k3:'Customer Verdict, NPS de outubro de 2026', k3s:'218 respostas; novembro, ainda parcial, +80,5',
+  h5a:'Avaliações Sunny Cars por estação, julho a setembro de 2026 (escala de 1 a 5)', h5b:'Avaliações Sunny Cars por mês', h5c:'Customer Verdict: NPS por estação, julho a setembro de 2026',
+  rev:[['Estação','Avaliações','Nota global','Viatura','Espera','Atendimento','Reclamações'],['Porto Aeroporto','62','4,85','4,85','4,84','4,85','1'],['Lisboa Aeroporto','54','4,81','4,85','4,77','4,79','2'],['Faro Aeroporto','35','4,71','4,80','4,65','4,69','3'],['Continente','151','4,80','4,84','4,77','4,79','6']],
+  rev2:[['Mês','Avaliações','Nota global','Viatura','Espera','Atendimento','Reclamações'],['Julho de 2026','57','4,87','4,91','4,84','4,86','4'],['Agosto de 2026','36','4,81','4,80','4,78','4,83','2'],['Setembro de 2026','58','4,73','4,79','4,70','4,71','0']],
+  nps:[['Estação','Respostas','NPS'],['Porto Aeroporto','249','+89,6'],['Faro Aeroporto','144','+73,6'],['Lisboa Aeroporto','210','+63,8'],['Continente','603','+76,8']],
+  n5:'Fontes: painel de desempenho das equipas ICONIQ. Avaliações Sunny Cars do ficheiro de 5 de outubro de 2026 (julho a setembro), escala de 1 a 5. Com o Funchal (35 avaliações, 4,21) e Ponta Delgada (8 avaliações, 4,38), o total de Portugal é de 194 avaliações e 4,68. O NPS vem do Customer Verdict, o inquérito de satisfação da AutoUnion a todos os clientes, não só aos da Sunny Cars: promotores (notas 9 e 10) menos detratores (0 a 6). Pontos a melhorar: a nota desceu de julho para setembro, e a espera em Faro é a mais baixa (4,65).',
+  q1:'4,80', q2:'+76,6', q3:'+82,6',
+  lad:['RPD face ao ano anterior','Rebate pago a','Rebate a pagar'], level:'Igual', grow:['Faturação','Face a 2026','Opção 3','Com ponderador'], dec:',', th:'\u00a0'},
+ en: {title:'Option 3 with RPD weighting', sub:'Simulator for option 3 of the Sunny Cars proposal of 17 November, with the RPD weighting suggested by ICONIQ. All stations, figures excluding VAT.',
+  navDash:'Full dashboard', navO3:'Option 3 and simulator', navAv:'Customer reviews', navDoc:'Supporting document', lang:'Português', hSim:'Simulator', lRev:'Annual turnover excl. VAT', lRpd:'RPD vs previous year', reset:'Reset to 2026',
+  h1:'1. Sunny Cars option 3', lead1:'A 2% rebate only on annual turnover above €1.5m. Up to €1.5m there is no rebate.',
+  h2:'2. Our suggestion: weight it by RPD', lead2:'The option 3 rebate is paid in full if revenue per rental day (RPD) stays level with the previous year. If RPD falls, the rebate falls; if it rises, the rebate rises.',
+  cA:'Option 3 as proposed', cB:'Option 3 with RPD weighting', hLad:'Weighting scale',
+  nLad:'RPD level: rebate in full. RPD −5%: the rebate is reduced by 25%. RPD −10% or worse: reduced by 50%. Between these points the reduction is proportional. If RPD rises, the rebate rises in the same proportion, up to 25% more. The highlighted row is the value chosen in the simulator.',
+  h3:'3. What if turnover grows?', nGrow:'The weighted column uses the RPD change chosen in the simulator. Under option 3, each euro above €1.5m always costs 2 cents, with no cliffs.',
+  s1:'Annual turnover', s2:'Less the threshold with no rebate', s3:'Turnover that pays rebate', s4:'Rebate at 2%',
+  ofTurn:' of turnover', paidAt:'Paid at ', saving:'; ', revHint:'In 2026: €2,740,987 (€2,055,485 in 2025).', rpdHint:'In 2026 mainland RPD fell 9.83% (from €26.92 to €24.27).',
+
+  h4:'4. Our priority issues', lead4:'The first is a level playing field: all suppliers should sell the same products, with the same deposit and damage rules. Today that is not the case.',
+  h4a:'Example 1: two product models in the same shop window', h4b:'Example 2: almost the same price for different products', h4c:'What we ask for',
+  cond:[['','Supplier with refund model','ICONIQ / AutoUnion, no refund'],['Deposit at the desk','High (€600 on the cheapest offers)','Reduced'],['Damage to the car','Charges the excess to the customer','Does not charge the customer'],['Who pays in the end','Sunny Cars, by refunding the customer','ICONIQ'],['Cost to Sunny Cars','Refunds and claims handling','None']],
+  price:[['Lowest price on the site, Lisbon Airport, 7 days','Price','Per day'],['€600 deposit on credit card','€89','€12.71'],['Deposit up to €300','€91','€13.00'],['No deposit','€105','€15.00']],
+  n4:'Search on booking.sunnycars.de on 1 December 2026, pick-up 15 to 22 December 2026, 169 offers. A single search, in low season. Between the product with a €600 deposit and the reduced-deposit one there is a €2 difference over a week.',
+  asks:['The same products and the same deposit and damage rules for all suppliers.','While two models exist, price and position in the listing should reflect who carries the damage risk.','The rebate should take into account that ICONIQ carries a risk that, with other suppliers, is a cost for Sunny Cars.'],
+  h5:'5. Quality: our role as a reference supplier', lead5:'Customer reviews show service above the 4.5 out of 5 target. This level of service is what justifies equal conditions and a rebate linked to value, not only to volume.',
+  k1:'Sunny Cars, July to September 2026', k1s:'overall score out of 5, 151 reviews in Lisbon, Porto and Faro', k2:'Customer Verdict, NPS for 2026', k2s:'1,558 responses to November; in 2025 it was +70.9', k3:'Customer Verdict, NPS for October 2026', k3s:'218 responses; November, still partial, +80.5',
+  h5a:'Sunny Cars reviews by station, July to September 2026 (scale 1 to 5)', h5b:'Sunny Cars reviews by month', h5c:'Customer Verdict: NPS by station, July to September 2026',
+  rev:[['Station','Reviews','Overall','Vehicle','Waiting','Service','Complaints'],['Porto Airport','62','4.85','4.85','4.84','4.85','1'],['Lisbon Airport','54','4.81','4.85','4.77','4.79','2'],['Faro Airport','35','4.71','4.80','4.65','4.69','3'],['Mainland','151','4.80','4.84','4.77','4.79','6']],
+  rev2:[['Month','Reviews','Overall','Vehicle','Waiting','Service','Complaints'],['July 2026','57','4.87','4.91','4.84','4.86','4'],['August 2026','36','4.81','4.80','4.78','4.83','2'],['September 2026','58','4.73','4.79','4.70','4.71','0']],
+  nps:[['Station','Responses','NPS'],['Porto Airport','249','+89.6'],['Faro Airport','144','+73.6'],['Lisbon Airport','210','+63.8'],['Mainland','603','+76.8']],
+  n5:"Sources: the ICONIQ team performance dashboard. Sunny Cars reviews from the file of 5 October 2026 (July to September), scale 1 to 5. With Funchal (35 reviews, 4.21) and Ponta Delgada (8 reviews, 4.38), the Portugal total is 194 reviews and 4.68. The NPS comes from Customer Verdict, AutoUnion's satisfaction survey of all customers, not only Sunny Cars customers: promoters (scores 9 and 10) minus detractors (0 to 6). Points to improve: the score fell from July to September, and waiting time in Faro is the lowest (4.65).",
+  q1:'4.80', q2:'+76.6', q3:'+82.6',
+  lad:['RPD vs previous year','Rebate paid at','Rebate payable'], level:'Level', grow:['Turnover','Vs 2026','Option 3','With weighting'], dec:'.', th:','}
+};
+T.pt.title = 'Avaliações dos clientes'; T.pt.sub = 'Avaliações Sunny Cars e NPS do Customer Verdict nas estações de Lisboa, Porto e Faro. Fonte: painel de desempenho das equipas ICONIQ.'; T.pt.h5 = 'Qualidade: o nosso papel como fornecedor de referência';
+T.en.title = 'Customer reviews'; T.en.sub = 'Sunny Cars reviews and Customer Verdict NPS at the Lisbon, Porto and Faro stations. Source: the ICONIQ team performance dashboard.'; T.en.h5 = 'Quality: our role as a reference supplier';
+var L = 'pt', BASE = 2740987, THR = 1500000, RATE = 0.02;
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function num(n){ return Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, T[L].th); }
+function eur(n){ var s = (n < -0.5 ? '−' : ''); return L === 'pt' ? s + num(n) + '\u00a0€' : s + '€' + num(n); }
+function fx(n, d){ return n.toFixed(d).replace('.', T[L].dec); }
+function pct(n, d){ return fx(n * 100, d == null ? 2 : d) + '%'; }
+function sgn(n, d){ return (n > 0 ? '+' : n < 0 ? '−' : '') + fx(Math.abs(n), d || 0) + '%'; }
+function opt3(R){ return Math.max(0, R - THR) * RATE; }
+function factor(d){ return Math.max(0.5, Math.min(1.25, 1 + 5 * d)); }
+function cl(box, a, b, tot){ var d = el('div', 'cl' + (tot ? ' tot' : '')); d.appendChild(el('span', null, a)); d.appendChild(el('span', null, b)); box.appendChild(d); }
+function head(tb, cols){ tb.textContent = ''; var hr = el('tr'); cols.forEach(function(h){ hr.appendChild(el('th', null, h)); }); tb.appendChild(hr); }
+function row(tb, cells, cls){ var tr = el('tr', cls || null); cells.forEach(function(x){ tr.appendChild(el('td', null, x)); }); tb.appendChild(tr); }
+function render(){
+  var t = T[L]; document.documentElement.lang = L === 'pt' ? 'pt-PT' : 'en';
+  document.title = t.title;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function(n){ var v = t[n.getAttribute('data-t')]; if (typeof v === 'string') n.textContent = v; });
+  $('lang').textContent = t.lang;
+  var R = Math.max(0, +$('rev').value || 0), d = +$('rpd').value / 100, f = factor(d), raw = opt3(R);
+  $('revEcho').textContent = eur(R);
+  $('rpdVal').textContent = sgn(d * 100, 1); $('revHint').textContent = t.revHint; $('rpdHint').textContent = t.rpdHint;
+  var box = $('calc3'), c = el('div', 'calc'); box.textContent = '';
+  cl(c, t.s1, eur(R)); cl(c, t.s2, '−' + eur(THR)); cl(c, t.s3, eur(Math.max(0, R - THR))); cl(c, t.s4, eur(raw), true); box.appendChild(c);
+  $('vA').textContent = eur(raw); $('sA').textContent = pct(R ? raw / R : 0) + t.ofTurn;
+  $('vB').textContent = eur(raw * f); $('sB').textContent = t.paidAt + pct(f, 0) + ' (RPD ' + sgn(d * 100, 1) + ')' + '. ' + pct(R ? raw * f / R : 0) + t.ofTurn;
+  var lad = $('lad'); head(lad, t.lad);
+  var xs = [5, 0, -2.5, -5, -7.5, -10, -15], cur = Math.round(d * 1000) / 10; if (xs.indexOf(cur) < 0){ xs.push(cur); xs.sort(function(a, b){ return b - a; }); }
+  xs.forEach(function(x){ var ff = factor(x / 100); row(lad, [x === 0 ? t.level : sgn(x, 1), pct(ff, 0), eur(raw * ff)], x === cur ? 'ours' : null); });
+  function tbl(id, rows){ var tb = $(id); head(tb, rows[0]); rows.slice(1).forEach(function(r){ row(tb, r); }); }
+  tbl('cond', t.cond); tbl('price', t.price); tbl('rev', t.rev); tbl('rev2', t.rev2); tbl('nps', t.nps);
+  var ol = $('asks'); ol.textContent = ''; t.asks.forEach(function(a){ ol.appendChild(el('li', null, a)); });
+  $('q2').textContent = t.q2; $('q1').textContent = t.q1; $('q3').textContent = t.q3;
+  var g = $('grow'); head(g, t.grow);
+  [-10, 0, 10, 20, 30, 50].forEach(function(x){ var r = BASE * (1 + x / 100); row(g, [eur(r), sgn(x), eur(opt3(r)), eur(opt3(r) * f)]); });
+}
+$('rev').addEventListener('input', function(){ $('revR').value = $('rev').value; render(); });
+$('revR').addEventListener('input', function(){ $('rev').value = $('revR').value; render(); });
+$('rpd').addEventListener('input', render);
+$('reset').addEventListener('click', function(){ $('rev').value = BASE; $('revR').value = BASE; $('rpd').value = -9.8; render(); });
+$('lang').addEventListener('click', function(){ L = L === 'pt' ? 'en' : 'pt'; render(); });
+if (/[?&]lang=en/.test(location.search)) L = 'en';
+render();
+</script>
+</body>
+</html>
