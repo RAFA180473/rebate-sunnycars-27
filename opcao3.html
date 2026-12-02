@@ -116,6 +116,8 @@ details summary{cursor:pointer;font-family:var(--display);font-weight:600;font-s
 .inputs input[type=range]{width:100%}
 .money{display:flex;align-items:center;gap:8px}.money span{font-family:var(--display);font-size:20px;font-weight:700}
 .echo{margin:6px 0 0;font-family:var(--display);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.panel.prio{border-top:4px solid var(--navy)}
+.prio ol{margin:6px 0 0;padding-left:22px}.prio li{margin:4px 0;max-width:80ch}
 .big{font-family:var(--display);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .card{background:var(--bg);border-radius:16px;padding:14px 16px}
@@ -181,6 +183,31 @@ details summary{cursor:pointer;font-family:var(--display);font-weight:600;font-s
     <div class="tablewrap"><table id="grow"></table></div>
     <p class="note" data-t="nGrow"></p>
   </div>
+
+  <div class="panel prio">
+    <h2 data-t="h4"></h2>
+    <p class="lead" data-t="lead4"></p>
+    <h3 data-t="h4a"></h3>
+    <div class="tablewrap"><table id="cond"></table></div>
+    <h3 data-t="h4b"></h3>
+    <div class="tablewrap"><table id="price"></table></div>
+    <p class="note" data-t="n4"></p>
+    <h3 data-t="h4c"></h3>
+    <ol id="asks"></ol>
+  </div>
+
+  <div class="panel iconiqp">
+    <h2 data-t="h5"></h2>
+    <p class="lead" data-t="lead5"></p>
+    <div class="pair">
+      <div class="card"><div class="hint" data-t="k1"></div><div class="big" id="q1"></div><div class="hint" data-t="k1s"></div></div>
+      <div class="card sug"><div class="hint" data-t="k2"></div><div class="big" id="q2"></div><div class="hint" data-t="k2s"></div></div>
+      <div class="card"><div class="hint" data-t="k3"></div><div class="big" id="q3"></div><div class="hint" data-t="k3s"></div></div>
+    </div>
+    <h3 data-t="h5a"></h3>
+    <div class="tablewrap"><table id="rev"></table></div>
+    <p class="note" data-t="n5"></p>
+  </div>
 </div>
 
 <script>
@@ -194,6 +221,19 @@ var T = {
   h3:'3. E se a faturação crescer?', nGrow:'A coluna ponderada usa a variação de RPD escolhida no simulador. Na opção 3, cada euro acima de 1,5 M€ custa sempre 2 cêntimos, sem degraus.',
   s1:'Faturação anual', s2:'Menos o limiar sem rebate', s3:'Faturação que paga rebate', s4:'Rebate a 2%',
   ofTurn:' da faturação', paidAt:'Pago a ', saving:'; menos ', revHint:'Em 2026: 2 740 987 € (2 055 485 € em 2025).', rpdHint:'Em 2026 o RPD do continente desceu 9,83% (de 26,92 € para 24,27 €).',
+
+  h4:'4. Questões prioritárias para nós', lead4:'A primeira é a igualdade de condições: todos os fornecedores devem vender os mesmos produtos, com as mesmas regras de depósito e de danos. Hoje isso não acontece.',
+  h4a:'Exemplo 1: dois modelos de produto na mesma montra', h4b:'Exemplo 2: preços quase iguais para produtos diferentes', h4c:'O que pedimos',
+  cond:[['','Fornecedor com modelo de reembolso','ICONIQ / AutoUnion, sem reembolso'],['Depósito no balcão','Alto (600 € nas ofertas mais baratas)','Reduzido'],['Danos na viatura','Cobra a franquia ao cliente','Não cobra ao cliente'],['Quem paga no fim','A Sunny Cars, por reembolso ao cliente','A ICONIQ'],['Custo para a Sunny Cars','Reembolsos e gestão de sinistros','Nenhum']],
+  price:[['Preço mais baixo no site, Aeroporto de Lisboa, 7 dias','Preço','Por dia'],['Depósito de 600 € no cartão de crédito','89 €','12,71 €'],['Depósito até 300 €','91 €','13,00 €'],['Sem depósito','105 €','15,00 €']],
+  n4:'Pesquisa em booking.sunnycars.de a 1 de dezembro de 2026, levantamento de 15 a 22 de dezembro de 2026, 169 ofertas. Uma única pesquisa, em época baixa. Entre o produto com depósito de 600 € e o de depósito reduzido há 2 € de diferença numa semana.',
+  asks:['Os mesmos produtos e as mesmas regras de depósito e de danos para todos os fornecedores.','Enquanto houver dois modelos, o preço e a posição na montra devem refletir quem assume o risco de danos.','O rebate deve ter em conta que a ICONIQ assume um risco que, nos outros fornecedores, é custo da Sunny Cars.'],
+  h5:'5. Qualidade: o nosso papel como fornecedor de referência', lead5:'As avaliações dos clientes mostram um serviço acima da meta de 4,5 em 5. É este nível de serviço que justifica condições iguais e um rebate ligado ao valor, e não só ao volume.',
+  k1:'Sunny Cars, julho a setembro de 2026', k1s:'nota global em 5, 194 avaliações em Portugal', k2:'Customer Verdict, NPS de setembro de 2026', k2s:'promotores menos detratores; experiência 93,3 em 100', k3:'Sunny Cars, setembro de 2026', k3s:'nota global em 5, 58 avaliações no continente',
+  h5a:'Avaliações Sunny Cars por estação, setembro de 2026 (escala de 1 a 5)',
+  rev:[['Estação','Avaliações','Nota global','Viatura','Espera','Atendimento','Reclamações'],['Lisboa Aeroporto','18','4,70','4,72','4,72','4,67','0'],['Porto Aeroporto','27','4,84','4,85','4,85','4,81','0'],['Faro Aeroporto','13','4,56','4,77','4,38','4,54','0'],['Continente','58','4,73','','','','0']],
+  n5:'Fontes: ficheiro de avaliações da Sunny Cars de 5 de outubro de 2026 (julho a setembro; na média de julho a setembro, viatura 4,66 e espera 4,67) e Customer Verdict, o inquérito de satisfação da AutoUnion a todos os clientes (2 228 respostas de janeiro de 2025 a 6 de outubro de 2026). A Sunny Cars avalia numa escala de 1 a 5; o NPS vem do Customer Verdict. O ponto a melhorar é a espera em Faro (4,38).',
+  q1:'4,68', q3:'4,73',
   lad:['RPD face ao ano anterior','Rebate pago a','Rebate a pagar'], level:'Igual', grow:['Faturação','Face a 2026','Opção 3','Com ponderador'], dec:',', th:'\u00a0'},
  en: {title:'Option 3 with RPD weighting', sub:'Simulator for option 3 of the Sunny Cars proposal of 17 November, with the RPD weighting suggested by ICONIQ. All stations, figures excluding VAT.',
   navDash:'Full dashboard', navDoc:'Supporting document', lang:'Português', hSim:'Simulator', lRev:'Annual turnover excl. VAT', lRpd:'RPD vs previous year', reset:'Reset to 2026',
@@ -204,6 +244,19 @@ var T = {
   h3:'3. What if turnover grows?', nGrow:'The weighted column uses the RPD change chosen in the simulator. Under option 3, each euro above €1.5m always costs 2 cents, with no cliffs.',
   s1:'Annual turnover', s2:'Less the threshold with no rebate', s3:'Turnover that pays rebate', s4:'Rebate at 2%',
   ofTurn:' of turnover', paidAt:'Paid at ', saving:'; ', revHint:'In 2026: €2,740,987 (€2,055,485 in 2025).', rpdHint:'In 2026 mainland RPD fell 9.83% (from €26.92 to €24.27).',
+
+  h4:'4. Our priority issues', lead4:'The first is a level playing field: all suppliers should sell the same products, with the same deposit and damage rules. Today that is not the case.',
+  h4a:'Example 1: two product models in the same shop window', h4b:'Example 2: almost the same price for different products', h4c:'What we ask for',
+  cond:[['','Supplier with refund model','ICONIQ / AutoUnion, no refund'],['Deposit at the desk','High (€600 on the cheapest offers)','Reduced'],['Damage to the car','Charges the excess to the customer','Does not charge the customer'],['Who pays in the end','Sunny Cars, by refunding the customer','ICONIQ'],['Cost to Sunny Cars','Refunds and claims handling','None']],
+  price:[['Lowest price on the site, Lisbon Airport, 7 days','Price','Per day'],['€600 deposit on credit card','€89','€12.71'],['Deposit up to €300','€91','€13.00'],['No deposit','€105','€15.00']],
+  n4:'Search on booking.sunnycars.de on 1 December 2026, pick-up 15 to 22 December 2026, 169 offers. A single search, in low season. Between the product with a €600 deposit and the reduced-deposit one there is a €2 difference over a week.',
+  asks:['The same products and the same deposit and damage rules for all suppliers.','While two models exist, price and position in the listing should reflect who carries the damage risk.','The rebate should take into account that ICONIQ carries a risk that, with other suppliers, is a cost for Sunny Cars.'],
+  h5:'5. Quality: our role as a reference supplier', lead5:'Customer reviews show service above the 4.5 out of 5 target. This level of service is what justifies equal conditions and a rebate linked to value, not only to volume.',
+  k1:'Sunny Cars, July to September 2026', k1s:'overall score out of 5, 194 reviews in Portugal', k2:'Customer Verdict, NPS for September 2026', k2s:'promoters minus detractors; experience 93.3 out of 100', k3:'Sunny Cars, September 2026', k3s:'overall score out of 5, 58 reviews on the mainland',
+  h5a:'Sunny Cars reviews by station, September 2026 (scale 1 to 5)',
+  rev:[['Station','Reviews','Overall','Vehicle','Waiting','Service','Complaints'],['Lisbon Airport','18','4.70','4.72','4.72','4.67','0'],['Porto Airport','27','4.84','4.85','4.85','4.81','0'],['Faro Airport','13','4.56','4.77','4.38','4.54','0'],['Mainland','58','4.73','','','','0']],
+  n5:"Sources: the Sunny Cars review file of 5 October 2026 (July to September; over July to September, vehicle 4.66 and waiting 4.67) and Customer Verdict, AutoUnion's satisfaction survey of all customers (2,228 responses from January 2025 to 6 October 2026). Sunny Cars rates on a 1 to 5 scale; the NPS comes from Customer Verdict. The point to improve is waiting time in Faro (4.38).",
+  q1:'4.68', q3:'4.73',
   lad:['RPD vs previous year','Rebate paid at','Rebate payable'], level:'Level', grow:['Turnover','Vs 2026','Option 3','With weighting'], dec:'.', th:','}
 };
 var L = 'pt', BASE = 2740987, THR = 1500000, RATE = 0.02;
@@ -222,7 +275,7 @@ function row(tb, cells, cls){ var tr = el('tr', cls || null); cells.forEach(func
 function render(){
   var t = T[L]; document.documentElement.lang = L === 'pt' ? 'pt-PT' : 'en';
   document.title = t.title;
-  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function(n){ n.textContent = t[n.getAttribute('data-t')]; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function(n){ var v = t[n.getAttribute('data-t')]; if (typeof v === 'string') n.textContent = v; });
   $('lang').textContent = t.lang;
   var R = Math.max(0, +$('rev').value || 0), d = +$('rpd').value / 100, f = factor(d), raw = opt3(R);
   $('revEcho').textContent = eur(R);
@@ -234,6 +287,10 @@ function render(){
   var lad = $('lad'); head(lad, t.lad);
   var xs = [5, 0, -2.5, -5, -7.5, -10, -15], cur = Math.round(d * 1000) / 10; if (xs.indexOf(cur) < 0){ xs.push(cur); xs.sort(function(a, b){ return b - a; }); }
   xs.forEach(function(x){ var ff = factor(x / 100); row(lad, [x === 0 ? t.level : sgn(x, 1), pct(ff, 0), eur(raw * ff)], x === cur ? 'ours' : null); });
+  function tbl(id, rows){ var tb = $(id); head(tb, rows[0]); rows.slice(1).forEach(function(r){ row(tb, r); }); }
+  tbl('cond', t.cond); tbl('price', t.price); tbl('rev', t.rev);
+  var ol = $('asks'); ol.textContent = ''; t.asks.forEach(function(a){ ol.appendChild(el('li', null, a)); });
+  $('q2').textContent = L === 'pt' ? '+72,3' : '+72.3'; $('q1').textContent = t.q1; $('q3').textContent = t.q3;
   var g = $('grow'); head(g, t.grow);
   [-10, 0, 10, 20, 30, 50].forEach(function(x){ var r = BASE * (1 + x / 100); row(g, [eur(r), sgn(x), eur(opt3(r)), eur(opt3(r) * f)]); });
 }
