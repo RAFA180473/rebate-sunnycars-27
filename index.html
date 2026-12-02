@@ -97,7 +97,14 @@ svg{width:100%;height:auto;display:block}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:18px;height:0;border-top:3px solid;display:inline-block}
 .note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.panel.rpdp{border-top:4px solid var(--ink)}
+.fill.neg{background:#d0607f}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rates small{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+.rates input{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:10px;font:inherit}
 .nav{margin-top:8px!important;font-size:13px}.nav a{color:inherit;text-decoration:underline}
+#allTbl td,#allTbl th{white-space:nowrap}
+#allTbl td:nth-child(2),#allTbl th:nth-child(2){white-space:normal;text-align:left;min-width:200px}
 details summary{cursor:pointer;font-family:var(--display);font-weight:600;font-size:16px}
 </style>
 </head>
@@ -140,22 +147,15 @@ details summary{cursor:pointer;font-family:var(--display);font-weight:600;font-s
       <p class="hint" id="rpdHint"></p>
     </div>
 
-    <div class="field">
-      <label for="pondScope">RPD weighting applied to</label>
-      <select id="pondScope">
-        <option value="ours">ICONIQ proposal only</option>
-        <option value="all">All models</option>
-        <option value="none">None (no weighting)</option>
-      </select>
-    </div>
+    <p class="hint" id="pondHint" style="margin:-6px 0 14px"></p>
 
     <div class="field">
-      <label for="pondRule">Weighting rule</label>
-      <select id="pondRule">
-        <option value="5-50">Soft: 5% per 1% of RPD, floor 50%</option>
-        <option value="10-0">Strong: 10% per 1% of RPD, no floor</option>
-      </select>
-      <p class="hint" id="pondHint"></p>
+      <span class="lab">Inverted pyramid: rate per band above €1.5m (%)</span>
+      <div class="rates">
+        <div><small>€1.5m to €2.5m</small><input type="number" id="r1" min="0" max="10" step="0.25" value="2" aria-label="Rate from 1.5 to 2.5 million, in percent"></div>
+        <div><small>€2.5m to €3.5m</small><input type="number" id="r2" min="0" max="10" step="0.25" value="1.5" aria-label="Rate from 2.5 to 3.5 million, in percent"></div>
+        <div><small>Above €3.5m</small><input type="number" id="r3" min="0" max="10" step="0.25" value="1" aria-label="Rate above 3.5 million, in percent"></div>
+      </div>
     </div>
 
     <div class="field">
@@ -167,42 +167,65 @@ details summary{cursor:pointer;font-family:var(--display);font-weight:600;font-s
   </aside>
 
   <section class="main">
-    <div class="panel sunnyp" id="sunny-proposal">
-      <h2>1. Sunny Cars' proposal of 17 November</h2>
-      <p class="lead" id="sunnyLead"></p>
-      <h3>The five options (email of 17 November)</h3>
-      <div class="tablewrap"><table id="novTbl"></table></div>
-      <p class="note">Figures in this section are as proposed by Sunny Cars: no RPD weighting. The October band table is not included in this analysis.</p>
-    </div>
-
-    <div class="panel iconiqp" id="iconiq-counter">
-      <h2>2. ICONIQ proposal</h2>
-      <p class="lead">ICONIQ accepts Sunny Cars' option 3 and adds a weighting by annual average RPD: the rebate is paid in full only if revenue per day holds.</p>
-      <h3>Option 3 with RPD weighting</h3>
-      <div class="calcs" id="i3Calc"></div>
-      <p class="note" id="iconiqNote"></p>
-    </div>
-
-    <h2 class="sec">3. Comparison</h2>
     <div class="tiles" id="tiles"></div>
 
-    <div class="panel">
-      <h2>Annual rebate by model</h2>
-      <div class="bars" id="bars"></div>
+    <div class="panel sunnyp" id="todas">
+      <h2>1. All options in the chosen scenario</h2>
+      <p class="lead" id="sunnyLead"></p>
+      <div class="tablewrap"><table id="allTbl"></table></div>
+      <p class="note" id="allNote"></p>
+      <div class="bars" id="bars" style="margin-top:14px"></div>
       <p class="note" id="barsNote"></p>
     </div>
 
-    <div class="panel">
-      <h2>Detail by model</h2>
-      <div class="tablewrap"><table id="tbl"></table></div>
-      <p class="note">Cost per new euro: extra rebate compared with repeating 2026 turnover, as a share of the extra turnover, at the same RPD as the scenario.</p>
+    <div class="panel" id="indicada">
+      <h2>2. Best option for ICONIQ and simulator</h2>
+      <p class="lead" id="bestLead"></p>
+      <div class="calcs" id="bestCalc"></div>
+      <h3>Simulator: what if turnover changes?</h3>
+      <div class="tablewrap"><table id="simTbl"></table></div>
+      <p class="note">Figures as proposed, without RPD weighting. The highlighted row is the growth chosen in the filters.</p>
+    </div>
+
+    <div class="panel iconiqp" id="proposta-iconiq">
+      <h2>3. ICONIQ proposal</h2>
+      <p class="lead">Two options, both built on Sunny Cars' option 3: nothing up to €1.5m and rebate only on the excess.</p>
+      <h3>Option 1: inverted pyramid</h3>
+      <p class="lead">Above €1.5m, the rate falls as turnover grows: each new euro costs less.</p>
+      <div class="tablewrap"><table id="pyrTbl"></table></div>
+      <div class="calcs" id="pyrCalc" style="margin-top:10px"></div>
+      <p class="note" id="pyrNote"></p>
+      <h3>Option 2: option 3 with RPD weighting</h3>
+      <p class="lead">The option 3 rebate is paid in full if RPD stays level with the previous year, and falls when RPD falls.</p>
+      <div class="calcs" id="i3Calc"></div>
+      <h3>Weighting scale</h3>
+      <div class="tablewrap"><table id="ladTbl"></table></div>
+      <p class="note" id="iconiqNote"></p>
     </div>
 
     <div class="panel">
-      <h2>Rebate as turnover grows</h2>
+      <h2>4. Rebate as turnover grows</h2>
       <div id="chart"></div>
       <div class="legend" id="legend"></div>
       <p class="note">Vertical line: growth selected. The jumps show the cliffs in models where the rate applies to total turnover.</p>
+    </div>
+
+    <div class="panel rpdp" id="rpd-evolucao">
+      <h2>5. RPD trend against 2025</h2>
+      <p class="lead">In 2026 mainland turnover through Sunny Cars rose 30.7%, but with 45.0% more rental days: each day earned €2.65 less.</p>
+      <div class="tiles" style="margin-top:12px">
+        <div class="tile"><div class="k">2025 RPD</div><div class="v">€26.92</div><div class="s">€1,470,568 over 54,635 days</div></div>
+        <div class="tile"><div class="k">2026 RPD</div><div class="v">€24.27</div><div class="s">€1,922,640 over 79,221 days</div></div>
+        <div class="tile key"><div class="k">RPD change</div><div class="v">−9.83%</div><div class="s">€2.65 less per rental day</div></div>
+        <div class="tile"><div class="k">Revenue shortfall</div><div class="v">€209,692</div><div class="s">2026 days at the 2025 RPD would be worth €2,132,332</div></div>
+      </div>
+      <div class="bars" style="margin-top:14px">
+        <div class="bar"><div class="name">Turnover excl. VAT</div><div class="track"><div class="fill su" style="width:68.2%"></div></div><div class="num">+30.7%</div></div>
+        <div class="bar"><div class="name">Rental days</div><div class="track"><div class="fill su" style="width:100%"></div></div><div class="num">+45.0%</div></div>
+        <div class="bar"><div class="name">RPD (revenue per day)</div><div class="track"><div class="fill neg" style="width:21.8%"></div></div><div class="num">−9.8%</div></div>
+      </div>
+      <p class="note" id="rpdScen"></p>
+      <p class="note">RPD = turnover excluding VAT divided by rental days. Mainland figures (Lisbon, Porto, Faro and hotels); the islands' 2025 rental days are missing, so the all-stations RPD cannot yet be calculated.</p>
     </div>
 
     <details class="panel">
@@ -225,18 +248,20 @@ function origTotal(R){ for (var i = 0; i < ORIG.length; i++) if (R <= ORIG[i][0]
 function origFatias(R){ var t = 0, lo = 0; for (var i = 0; i < ORIG.length; i++){ var hi = ORIG[i][0]; if (R > lo) t += (Math.min(R, hi) - lo) * ORIG[i][1]; lo = hi; } return t; }
 function esc123(R){ return R * (R >= 2500000 ? .03 : R >= 1750000 ? .02 : R >= 1000000 ? .01 : 0); }
 function incremental(R){ return Math.max(0, R - 1500000) * .02; }
+function piramide(R, r){ return Math.max(0, Math.min(R, 2.5e6) - 1.5e6) * r[0] + Math.max(0, Math.min(R, 3.5e6) - 2.5e6) * r[1] + Math.max(0, R - 3.5e6) * r[2]; }
 function retro(R){ return R >= 1500000 ? R * .02 : 0; }
 function factor(dRpd, rule){ var p = rule.split('-'), slope = +p[0], lo = +p[1] / 100; return Math.max(lo, Math.min(1.25, 1 + slope * dRpd)); }
 var MODELS = [
   {id: 'e2', who: 'su', name: 'Option 2: tiers 1% / 2% / 3%', color: '#e0a23a', fn: function(R){ return esc123(R); }},
   {id: 'e3', who: 'su', name: 'Option 3: 2% above €1.5m', color: '#7d6bb3', fn: function(R){ return incremental(R); }},
   {id: 'e4', who: 'su', name: 'Option 4: 2% on total turnover', color: '#d0607f', fn: function(R){ return retro(R); }},
-  {id: 'i3', who: 'ic', name: 'ICONIQ proposal: option 3 with RPD weighting', color: '#00f2d7', fn: function(R){ return incremental(R); }}
+  {id: 'i3', who: 'ic', name: 'ICONIQ option 2: option 3 with RPD weighting', color: '#00f2d7', fn: function(R){ return incremental(R); }},
+  {id: 'pi', who: 'ic', plain: true, name: 'ICONIQ option 1: inverted pyramid', color: '#05141f', fn: function(R, c){ return piramide(R, c.rates); }}
 ];
 function compute(m, g, c){
   var R = c.base * (1 + g);
   var raw = m.fn(R, c);
-  var useP = c.scope === 'all' || (c.scope === 'ours' && m.who === 'ic');
+  var useP = !m.plain && (c.scope === 'all' || (c.scope === 'ours' && m.who === 'ic'));
   var f = useP ? factor(c.dRpd, c.rule) : 1;
   var bonus = (c.bonus && m.who === 'su' && (R / c.base25 - 1) >= .08) ? R * .01 : 0;
   var days = c.days * (1 + g) / (1 + c.dRpd), risk = c.risk * days, reb = (raw + bonus) * f;
@@ -283,7 +308,7 @@ function render(){
   $('rpdHint').textContent = b.rpd ? '2026 RPD: €' + b.rpd.toFixed(2) + '. In this scenario: €' + (b.rpd * (1 + S.rpd / 100)).toFixed(2) + '. In 2026 the change was −9.8%.' : 'In 2026, for the ICONIQ perimeter, the change was −9.8%.';
   var d0 = compute(M('e4'), g, c);
   var f = factor(c.dRpd, c.rule);
-  $('pondHint').textContent = S.scope === 'none' ? 'Weighting switched off.' : 'At this RPD, the rebate is paid at ' + pct(f, 0) + '.';
+  $('pondHint').textContent = 'At this RPD, the weighting pays ' + pct(f, 0) + ' of the rebate.';
 
   var rows = MODELS.filter(function(m){ return S.show[m.id]; }).map(function(m){
     var now = compute(m, g, c), flat = compute(m, 0, c);
@@ -296,9 +321,10 @@ function render(){
   function tile(k, v, s, key){ var d = el('div', 'tile' + (key ? ' key' : '')); d.appendChild(el('div', 'k', k)); d.appendChild(el('div', 'v', v)); d.appendChild(el('div', 's', s)); t.appendChild(d); }
   tile('Simulated turnover', eur(R), sgn(S.growth) + ' vs 2026');
   tile('Sunny Cars reference', eur(ref.rebate), 'Option 3 as proposed: 2% above €1.5m' + (S.bonus ? ', with bonus' : ''));
-  tile('ICONIQ: option 3 + RPD weighting', eur(ours.rebate), 'Effective rate ' + pct(ours.rebate / R) + (ours.f !== 1 ? ', weighting at ' + pct(ours.f, 0) : ''), true);
+  tile('ICONIQ option 2: option 3 + weighting', eur(ours.rebate), 'Effective rate ' + pct(ours.rebate / R) + (ours.f !== 1 ? ', weighting at ' + pct(ours.f, 0) : ''), true);
+  var pir = compute(M('pi'), g, c);
+  tile('ICONIQ option 1: inverted pyramid', eur(pir.rebate), 'Effective rate ' + pct(pir.rebate / R) + ', no weighting', true);
   var sav = ref.rebate - ours.rebate;
-  tile(sav >= 0 ? 'Saving for ICONIQ' : 'Extra cost for ICONIQ', eur(Math.abs(sav)), ref.rebate > 0 ? pct(Math.abs(sav) / ref.rebate, 0) + ' vs the reference' : 'vs the reference');
 
   var bars = $('bars'); bars.textContent = '';
   var max = Math.max.apply(null, rows.map(function(r){ return r.rebate; }).concat([1]));
@@ -309,7 +335,7 @@ function render(){
     d.appendChild(n); d.appendChild(tr); d.appendChild(el('div', 'num', eur(r.rebate))); bars.appendChild(d);
   });
   if (!rows.length) bars.appendChild(el('p', 'hint', 'Select at least one model in the filters.'));
-  $('barsNote').textContent = 'Turnover of ' + eur(R) + ', RPD ' + sgn(S.rpd, 1) + '. Weighting: ' + (S.scope === 'none' ? 'off' : S.scope === 'all' ? 'on all models' : 'ICONIQ proposal only') + '.';
+  $('barsNote').textContent = 'Turnover of ' + eur(R) + ', RPD ' + sgn(S.rpd, 1) + '. Bars: Sunny Cars options and the pyramid as proposed; ICONIQ option 2 with weighting.';
 
   var tb = $('tbl'); tb.textContent = '';
   var hr = el('tr'); ['Model', 'Rebate', 'Effective rate', 'Per rental day', 'Cost per new euro', 'Vs the reference'].forEach(function(h){ hr.appendChild(el('th', null, h)); }); tb.appendChild(hr);
@@ -336,7 +362,7 @@ function head(tb, cols){ tb.textContent = ''; var hr = el('tr'); cols.forEach(fu
 function row(tb, cells, cls){ var tr = el('tr', cls || null); cells.forEach(function(x){ tr.appendChild(el('td', null, x)); }); tb.appendChild(tr); }
 
 function renderSunny(R, c){
-  $('sunnyLead').textContent = 'Scenario turnover: ' + eur(R) + ' excluding VAT (' + sgn(S.growth) + ' vs 2026).';
+  $('sunnyLead').textContent = 'Scenario turnover: ' + eur(R) + ' excluding VAT (' + sgn(S.growth) + ' vs 2026). RPD change: ' + sgn(S.rpd, 1) + '.';
   var nt = $('novTbl'); head(nt, ['Option', 'Rule', 'Calculation for the scenario', 'Rebate']);
   row(nt, ['1. Fixed rebate', 'A fixed percentage of annual turnover (rate not stated)', '1% × ' + eur(R) + ' per point', eur(R * 0.01) + ' per 1%']);
   var t2 = R >= 2500000 ? .03 : R >= 1750000 ? .02 : R >= 1000000 ? .01 : 0;
@@ -353,8 +379,61 @@ function renderIconiq(R, c, g){
   d.appendChild(el('b', null, 'Option 3: 2% × ' + eur(Math.max(0, R - 1500000)) + ' above €1.5m'));
   cl(d, 'Rebate before weighting', eur(raw));
   cl(d, S.scope === 'none' ? 'RPD weighting off' : 'RPD weighting, RPD ' + sgn(S.rpd, 1) + ': paid at ' + pct(f, 0), eur(raw * f));
-  cl(d, 'Rebate payable', eur(res.rebate), true); box.appendChild(d);
-  $('iconiqNote').textContent = 'RPD weighting compares the annual average revenue per rental day with the previous year: ' + (c.rule === '5-50' ? 'each 1% change in RPD moves the rebate by 5%, between 50% and 125%.' : 'each 1% change in RPD moves the rebate by 10%, between 0% and 125%.') + ' The rule is a starting value for discussion.';
+  cl(d, 'Rebate a pagar', eur(res.rebate), true); box.appendChild(d);
+  renderPir(R, c, g, f);
+  renderAll(R, c, g, f);
+  renderBest(R, c, g);
+  renderLad(R, c);
+  renderRpd(c);
+  $('iconiqNote').textContent = 'RPD level with the previous year: rebate in full. RPD −5%: the rebate is reduced by 25%. RPD −10% or worse: reduced by 50%. Between these points the reduction is proportional (5% of rebate for each 1% of RPD). If RPD rises, the rebate rises in the same proportion, up to 25% more. The highlighted row is the change chosen in the filters.';
+}
+
+function renderPir(R, c, g, f){
+  var tb = $('pyrTbl'); head(tb, ['Annual turnover band excl. VAT', 'Rate', 'Turnover in this band', 'Rebate']);
+  var bands = [[1500000, 0, 'Up to €1,500,000'], [2500000, c.rates[0], '€1,500,000 to €2,500,000'], [3500000, c.rates[1], '€2,500,000 to €3,500,000'], [Infinity, c.rates[2], 'Above €3,500,000']], lo = 0, tot = 0;
+  bands.forEach(function(b){ var amt = Math.max(0, Math.min(R, b[0]) - lo); tot += amt * b[1]; row(tb, [b[2], pct(b[1], 2), eur(amt), eur(amt * b[1])]); lo = b[0]; });
+  row(tb, ['Total', pct(R ? tot / R : 0, 2) + ' effective', eur(R), eur(tot)], 'sub');
+  var box = $('pyrCalc'), d = el('div', 'calc'); box.textContent = '';
+  d.appendChild(el('b', null, 'Inverted pyramid in the scenario'));
+  cl(d, 'Rebate payable', eur(tot), true);
+  cl(d, 'If the weighting is also applied (paid at ' + pct(f, 0) + ')', eur(tot * f));
+  box.appendChild(d);
+  var o3 = incremental(R), diff = tot - o3;
+  $('pyrNote').textContent = 'In this scenario the pyramid costs ' + (diff > 0.5 ? eur(diff) + ' more than' : diff < -0.5 ? eur(-diff) + ' less than' : 'the same as') + ' Sunny Cars option 3 (' + eur(o3) + '). The rates can be changed in the filters.';
+}
+function renderAll(R, c, g, f){
+  var tb = $('allTbl'); head(tb, ['Option', 'Rule', 'As proposed', 'With RPD weighting', '% of turnover']);
+  var t2 = R >= 2500000 ? .03 : R >= 1750000 ? .02 : R >= 1000000 ? .01 : 0, gy = R / c.base25 - 1, bon = gy >= .08 ? R * .01 : 0;
+  function r(n, rule, v, cls){ row(tb, [n, rule, eur(v), eur(v * f), pct(R ? v / R : 0)], cls); }
+  r('Sunny Cars 1: fixed rate', 'For each 1% of fixed rate (rate not stated)', R * .01);
+  r('Sunny Cars 2: tiered', pct(t2, 0) + ' on total turnover (1% from €1m, 2% from €1.75m, 3% from €2.5m)', esc123(R));
+  r('Sunny Cars 3: incremental', '2% only above €1.5m: 2% × ' + eur(Math.max(0, R - 1500000)), incremental(R));
+  r('Sunny Cars 4: retroactive', '2% on total turnover once €1.5m is reached', retro(R));
+  r('Sunny Cars 5: growth bonus', 'Extra 1% on total turnover if growth is 8% or more (growth ' + sgn(gy * 100, 1) + ' vs 2025); added to another option', bon);
+  r('ICONIQ 1: inverted pyramid', 'Above €1.5m: ' + pct(c.rates[0], 1) + ', then ' + pct(c.rates[1], 1) + ', then ' + pct(c.rates[2], 1), piramide(R, c.rates), 'ours');
+  r('ICONIQ 2: option 3 with weighting', '2% only above €1.5m, paid according to RPD', incremental(R), 'ours');
+  $('allNote').textContent = 'The filters apply to all options. With the RPD change chosen (' + sgn(S.rpd, 1) + '), the weighting pays ' + pct(f, 0) + ' of the rebate. The Sunny Cars options have no weighting; the column shows what they would be with it.';
+}
+function renderBest(R, c, g){
+  var cand = [['option 2', esc123(R)], ['option 3', incremental(R)], ['option 4', retro(R)]].sort(function(a, b){ return a[1] - b[1]; });
+  $('bestLead').textContent = 'Of the Sunny Cars options, the cheapest in this scenario is ' + cand[0][0] + ': ' + eur(cand[0][1]) + ', against ' + eur(cand[1][1]) + ' for ' + cand[1][0] + ' and ' + eur(cand[2][1]) + ' for ' + cand[2][0] + '. Option 3 is also the only one without cliffs: each euro above €1.5m always costs 2 cents.';
+  var box = $('bestCalc'), d = el('div', 'calc'); box.textContent = '';
+  d.appendChild(el('b', null, 'Option 3 step by step'));
+  cl(d, 'Scenario turnover', eur(R));
+  cl(d, 'Less the threshold with no rebate', '−' + eur(1500000));
+  cl(d, 'Turnover that pays rebate', eur(Math.max(0, R - 1500000)));
+  cl(d, 'Rebate at 2%', eur(incremental(R)), true); box.appendChild(d);
+  var tb = $('simTbl'); head(tb, ['Growth vs 2026', 'Turnover', 'Option 2', 'Option 3', 'Option 4', 'ICONIQ pyramid']);
+  var gs = [-10, 0, 10, 20, 30, 50]; if (gs.indexOf(S.growth) < 0){ gs.push(S.growth); gs.sort(function(a, b){ return a - b; }); }
+  gs.forEach(function(x){ var r = c.base * (1 + x / 100); row(tb, [sgn(x), eur(r), eur(esc123(r)), eur(incremental(r)), eur(retro(r)), eur(piramide(r, c.rates))], x === S.growth ? 'ours' : null); });
+}
+function renderLad(R, c){
+  var tb = $('ladTbl'); head(tb, ['RPD vs previous year', 'Rebate paid at', 'Option 2 (weighted option 3)', 'Pyramid, if weighted']);
+  var xs = [5, 0, -2.5, -5, -7.5, -10, -15], cur = Math.round(S.rpd * 10) / 10; if (xs.indexOf(cur) < 0){ xs.push(cur); xs.sort(function(a, b){ return b - a; }); }
+  xs.forEach(function(x){ var f = factor(x / 100, c.rule); row(tb, [x === 0 ? 'Level' : sgn(x, 1), pct(f, 0), eur(incremental(R) * f), eur(piramide(R, c.rates) * f)], x === cur ? 'ours' : null); });
+}
+function renderRpd(c){
+  $('rpdScen').textContent = 'With the RPD change chosen in the filters (' + sgn(S.rpd, 1) + '), the weighting pays ' + pct(S.scope === 'none' ? 1 : factor(c.dRpd, c.rule), 0) + ' of the rebate. In 2026 the actual change was −9.83%.';
 }
 
 function drawChart(models, c){
